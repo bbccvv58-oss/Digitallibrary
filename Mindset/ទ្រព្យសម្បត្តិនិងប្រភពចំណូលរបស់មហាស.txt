@@ -3,105 +3,105 @@
 មហាសេដ្ឋីលើលោកភាគច្រើនជាមនុស្សដែលមានភាពវៃឆ្លាតក្នុងរឿងលុយកាក់ មិនថាមហាសេដ្ឋីដែលទទួលស្នងមរតកពីគ្រួសារ ឬកសាងឡើងដោយខ្លួនឯងនោះទេ។ ពួកគេចាត់ចែង សន្សំ គ្រប់គ្រង និងវិនិយោគលុយរបស់ពួកគេយ៉ាងសកម្ម។ ពួកគេមិនធ្វេសប្រហែស ព្រងើយកន្តើយ និងខ្ជះខ្ជាយលុយដែលពួកគេខំរកបានមកដោយលំបាកនោះទេ។ ជាពិសេសពួកគេយល់យ៉ាងច្បាស់អំពីតម្លៃរបស់វា។ ពួកគេមិនដែលទុកលុយរបស់ពួកគេឱ្យនៅស្ងៀមឡើយ។ ពួកគេសន្សំលុយរបស់ពួកគេដែលរកបានដើម្បីវិនិយោគ និងភ្ញាស់ឱ្យចេញជាកូនលុយជាបន្តបន្ទាប់ រហូតដល់ពួកគេទទួលបានសេរីភាពហិរញ្ញវត្ថុ។ ខាងក្រោមនេះជាទិន្នន័យបង្ហាញអំពីមហាសេដ្ឋីពិភពលោកដែលមានប្រភពចំណូលអកម្មចេញផ្សាយដោយទស្សនាវដ្តីហ្វប៊ីស (Forbes) នាឆ្នាំ២០១៥។
 
 N° | ឈ្មោះ | ទ្រព្យសម្បត្តិ | ប្រភពចំណូល
-#1 | Bill Gates | $79.2 B | Microsoft
-#2 | Carlos Slim Helu | $77.1 B | telecom
-#3 | Warren Buffett | $72.7 B | Berkshire Hathaway
-#4 | Amancio Ortega | $64.5 B | Zara
-#5 | Larry Ellison | $54.3 B | Oracle
-#6 | Charles Koch | $42.9 B | diversified
-#7 | David Koch | $42.9 B | diversified
-#8 | Christy Walton & family | $41.7 B | Wal-Mart
-#9 | Jim Walton | $40.6 B | Wal-Mart
-#10 | Liliane Bettencourt & family | $40.1 B | L'Oreal
-#11 | Alice Walton | $39.4 B | Wal-Mart
-#12 | S. Robson Walton | $39.1 B | Wal-Mart
-#13 | Bernard Arnault & family | $37.2 B | LVMH
-#14 | Michael Bloomberg | $35.5 B | Bloomberg LP
-#15 | Jeff Bezos | $34.8 B | Amazon.com
-#16 | Mark Zuckerberg | $33.4 B | Facebook
-#17 | Li Ka-shing | $33.3 B | diversified
-#18 | Sheldon Adelson | $31.4 B | casinos
-#19 | Larry Page | $29.7 B | Google
-#20 | Sergey Brin | $29.2 B | Google
-#21 | Georg Schaeffler | $26.9 B | bearings
-#22 | Forrest Mars Jr | $26.6 B | candy
-#23 | Jacqueline Mars | $26.6 B | candy
-#24 | John Mars | $26.6 B | candy
-#25 | David Thomson & family | $25.5 B | media
-#26 | Jorge Paulo Lemann | $25 B | beer
-#27 | Lee Shau Kee | $24.8 B | real estate
-#28 | Stefan Persson | $24.5 B | H&M
-#29 | George Soros | $24.2 B | hedge funds
-#30 | Wang Jianlin | $24.2 B | real estate
-#31 | Carl Icahn | $23.5 B | investments
-#32 | Maria Franca Fissolo & family | $23.4 B | Nutella, chocolates
-#33 | Jack Ma | $22.7 B | e-commerce
-#34 | Prince Alwaleed Bin Talal Alsaud | $22.6 B | investments
-#35 | Steve Ballmer | $21.5 B | Microsoft
-#36 | Phil Knight | $21.5 B | Nike
-#37 | Beate Heister & Karl Albrecht Jr. | $21.3 B | supermarkets
-#38 | Li Hejun | $21.1 B | solar power equipment
-#39 | Mukesh Ambani | $21 B | petrochemicals, oil & gas
-#40 | Leonardo Del Vecchio | $20.4 B | eyeglasses
-#41 | Len Blavatnik | $20.2 B | diversified
-#42 | Tadashi Yanai & family | $20.2 B | retail
-#43 | Charles Ergen | $20.1 B | Dish Network
-#44 | Dilip Shanghvi | $20 B | pharmaceuticals
-#45 | Laurene Powell Jobs & family | $19.5 B | Apple, Disney
-#46 | Dieter Schwarz | $19.4 B | retail
-#47 | Michael Dell | $19.2 B | Dell
-#48 | Azim Premji | $19.1 B | software
-#49 | Theo Albrecht Jr & family | $19 B | Aldi, Trader Joe's
-#50 | Michael Otto & family | $18.1 B | retail, real estate
-#51 | Paul Allen | $17.5 B | Microsoft, investments
-#52 | Joseph Safra | $17.3 B | banking
-#53 | Anne Cox Chambers | $17 B | media
-#54 | Susanne Klatten | $16.8 B | BMW, pharmaceuticals
-#55 | Pallonji Mistry | $16.3 B | construction
-#56 | Ma Huateng | $16.1 B | internet media
-#57 | Patrick Drahi | $16 B | Telecom
-#58 | Thomas & Raymond Kwok | $15.9 B | real estate
-#59 | Stefan Quandt | $15.6 B | BMW
-#60 | Ray Dalio | $15.4 B | hedge funds
-#61 | Vladimir Potanin | $15.4 B | metals
-#62 | Serge Dassault & family | $15.3 B | aviation
-#63 | Robin Li | $15.3 B | internet search
-#64 | Donald Bren | $15.2 B | real estate
-#65 | Francois Pinault & family | $14.9 B | retail
-#66 | Shiv Nadar | $14.8 B | IT
-#67 | Aliko Dangote | $14.7 B | cement, sugar, flour
-#68 | Mikhail Fridman | $14.6 B | oil, banking, telecom
-#69 | Hinduja Brothers | $14.5 B | diversified
-#70 | Ronald Perelman | $14.5 B | leveraged buyouts
-#71 | Cheng Yu-tung | $14.4 B | diversified
-#72 | Alisher Usmanov | $14.4 B | steel & mining, telecom, investments
-#73 | Henry Sy & family | $14.2 B | diversified
-#74 | Viktor Vekselberg | $14.2 B | metals, energy
-#75 | Masayoshi Son | $14.1 B | internet, telecom
-#76 | James Simons | $14 B | hedge funds
-#77 | German Larrea Mota Velasco & family | $13.9 B | mining
-#78 | Rupert Murdoch & family | $13.9 B | media
-#79 | Johanna Quandt | $13.9 B | BMW
-#80 | David & Simon Reuben | $13.7 B | investments, real estate
-#81 | Dhanin Chearavanont | $13.6 B | food
-#82 | Iris Fontbona & family | $13.5 B | mining
-#83 | Lui Che Woo | $13.5 B | casinos
-#84 | Lakshmi Mittal | $13.5 B | steel
-#85 | Abigail Johnson | $13.4 B | money management
-#86 | Luis Carlos Sarmiento | $13.4 B | banking
-#87 | Lei Jun | $13.2 B | smartphones
-#88 | Charoen Sirivadhanabhakdi | $13.2 B | beverages
-#89 | Alexey Mordashov | $13 B | steel, investments
-#90 | Marcel Herrmann Telles | $13 B | beer
-#91 | Gerald Cavendish Grosvenor & family | $12.6 B | real estate
-#92 | Hans Rausing | $12.5 B | packaging
-#93 | Jack Taylor & family | $12.5 B | Enterprise Rent-A-Car
-#94 | Charles Butt & family | $12.3 B | supermarkets
-#95 | Gina Rinehart | $12.3 B | mining
-#96 | Vagit Alekperov | $12.2 B | Lukoil
-#97 | Harold Hamm | $12.2 B | oil & gas
-#98 | Patrick Soon-Shiong | $12.2 B | pharmaceuticals
-#99 | Stefano Pessina | $12.1 B | drugstores
-#100 | Richard Kinder | $12 B | pipelines
-#100 | Elon Musk | $12 B | Tesla Motors
-#100 | Stephen Schwarzman | $12 B | investments
+1 | Bill Gates | $79.2 B | Microsoft
+2 | Carlos Slim Helu | $77.1 B | telecom
+3 | Warren Buffett | $72.7 B | Berkshire Hathaway
+4 | Amancio Ortega | $64.5 B | Zara
+5 | Larry Ellison | $54.3 B | Oracle
+6 | Charles Koch | $42.9 B | diversified
+7 | David Koch | $42.9 B | diversified
+8 | Christy Walton & family | $41.7 B | Wal-Mart
+9 | Jim Walton | $40.6 B | Wal-Mart
+10 | Liliane Bettencourt & family | $40.1 B | L'Oreal
+11 | Alice Walton | $39.4 B | Wal-Mart
+12 | S. Robson Walton | $39.1 B | Wal-Mart
+13 | Bernard Arnault & family | $37.2 B | LVMH
+14 | Michael Bloomberg | $35.5 B | Bloomberg LP
+15 | Jeff Bezos | $34.8 B | Amazon.com
+16 | Mark Zuckerberg | $33.4 B | Facebook
+17 | Li Ka-shing | $33.3 B | diversified
+18 | Sheldon Adelson | $31.4 B | casinos
+19 | Larry Page | $29.7 B | Google
+20 | Sergey Brin | $29.2 B | Google
+21 | Georg Schaeffler | $26.9 B | bearings
+22 | Forrest Mars Jr | $26.6 B | candy
+23 | Jacqueline Mars | $26.6 B | candy
+24 | John Mars | $26.6 B | candy
+25 | David Thomson & family | $25.5 B | media
+26 | Jorge Paulo Lemann | $25 B | beer
+27 | Lee Shau Kee | $24.8 B | real estate
+28 | Stefan Persson | $24.5 B | H&M
+29 | George Soros | $24.2 B | hedge funds
+30 | Wang Jianlin | $24.2 B | real estate
+31 | Carl Icahn | $23.5 B | investments
+32 | Maria Franca Fissolo & family | $23.4 B | Nutella, chocolates
+33 | Jack Ma | $22.7 B | e-commerce
+34 | Prince Alwaleed Bin Talal Alsaud | $22.6 B | investments
+35 | Steve Ballmer | $21.5 B | Microsoft
+36 | Phil Knight | $21.5 B | Nike
+37 | Beate Heister & Karl Albrecht Jr. | $21.3 B | supermarkets
+38 | Li Hejun | $21.1 B | solar power equipment
+39 | Mukesh Ambani | $21 B | petrochemicals, oil & gas
+40 | Leonardo Del Vecchio | $20.4 B | eyeglasses
+41 | Len Blavatnik | $20.2 B | diversified
+42 | Tadashi Yanai & family | $20.2 B | retail
+43 | Charles Ergen | $20.1 B | Dish Network
+44 | Dilip Shanghvi | $20 B | pharmaceuticals
+45 | Laurene Powell Jobs & family | $19.5 B | Apple, Disney
+46 | Dieter Schwarz | $19.4 B | retail
+47 | Michael Dell | $19.2 B | Dell
+48 | Azim Premji | $19.1 B | software
+49 | Theo Albrecht Jr & family | $19 B | Aldi, Trader Joe's
+50 | Michael Otto & family | $18.1 B | retail, real estate
+51 | Paul Allen | $17.5 B | Microsoft, investments
+52 | Joseph Safra | $17.3 B | banking
+53 | Anne Cox Chambers | $17 B | media
+54 | Susanne Klatten | $16.8 B | BMW, pharmaceuticals
+55 | Pallonji Mistry | $16.3 B | construction
+56 | Ma Huateng | $16.1 B | internet media
+57 | Patrick Drahi | $16 B | Telecom
+58 | Thomas & Raymond Kwok | $15.9 B | real estate
+59 | Stefan Quandt | $15.6 B | BMW
+60 | Ray Dalio | $15.4 B | hedge funds
+61 | Vladimir Potanin | $15.4 B | metals
+62 | Serge Dassault & family | $15.3 B | aviation
+63 | Robin Li | $15.3 B | internet search
+64 | Donald Bren | $15.2 B | real estate
+65 | Francois Pinault & family | $14.9 B | retail
+66 | Shiv Nadar | $14.8 B | IT
+67 | Aliko Dangote | $14.7 B | cement, sugar, flour
+68 | Mikhail Fridman | $14.6 B | oil, banking, telecom
+69 | Hinduja Brothers | $14.5 B | diversified
+70 | Ronald Perelman | $14.5 B | leveraged buyouts
+71 | Cheng Yu-tung | $14.4 B | diversified
+72 | Alisher Usmanov | $14.4 B | steel & mining, telecom, investments
+73 | Henry Sy & family | $14.2 B | diversified
+74 | Viktor Vekselberg | $14.2 B | metals, energy
+75 | Masayoshi Son | $14.1 B | internet, telecom
+76 | James Simons | $14 B | hedge funds
+77 | German Larrea Mota Velasco & family | $13.9 B | mining
+78 | Rupert Murdoch & family | $13.9 B | media
+79 | Johanna Quandt | $13.9 B | BMW
+80 | David & Simon Reuben | $13.7 B | investments, real estate
+81 | Dhanin Chearavanont | $13.6 B | food
+82 | Iris Fontbona & family | $13.5 B | mining
+83 | Lui Che Woo | $13.5 B | casinos
+84 | Lakshmi Mittal | $13.5 B | steel
+85 | Abigail Johnson | $13.4 B | money management
+86 | Luis Carlos Sarmiento | $13.4 B | banking
+87 | Lei Jun | $13.2 B | smartphones
+88 | Charoen Sirivadhanabhakdi | $13.2 B | beverages
+89 | Alexey Mordashov | $13 B | steel, investments
+90 | Marcel Herrmann Telles | $13 B | beer
+91 | Gerald Cavendish Grosvenor & family | $12.6 B | real estate
+92 | Hans Rausing | $12.5 B | packaging
+93 | Jack Taylor & family | $12.5 B | Enterprise Rent-A-Car
+94 | Charles Butt & family | $12.3 B | supermarkets
+95 | Gina Rinehart | $12.3 B | mining
+96 | Vagit Alekperov | $12.2 B | Lukoil
+97 | Harold Hamm | $12.2 B | oil & gas
+98 | Patrick Soon-Shiong | $12.2 B | pharmaceuticals
+99 | Stefano Pessina | $12.1 B | drugstores
+100 | Richard Kinder | $12 B | pipelines
+100 | Elon Musk | $12 B | Tesla Motors
+100 | Stephen Schwarzman | $12 B | investments
