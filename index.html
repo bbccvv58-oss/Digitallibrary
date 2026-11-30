@@ -155,6 +155,19 @@
 
     <!-- Main Content Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- Cloud connection warning (shown only when Firebase fails and the app is in Local Mode) -->
+      <div id="cloud-warning-banner" role="alert" class="hidden mb-6 rounded-2xl border border-rose-300 bg-rose-50 text-rose-800 p-4 sm:p-5">
+        <div class="flex items-start gap-3">
+          <i data-lucide="cloud-off" class="w-5 h-5 mt-0.5 shrink-0"></i>
+          <div class="min-w-0 text-sm leading-relaxed">
+            <p class="font-bold">មិនបានភ្ជាប់ទៅ Cloud ទេ (Local Mode)</p>
+            <p class="mt-1">អ្នកកំពុងឃើញតែទិន្នន័យក្នុង browser នេះប៉ុណ្ណោះ។ ការបន្ថែម កែ ឬលុបសៀវភៅ និងមតិយោបល់ត្រូវបានបិទ ដើម្បីកុំឱ្យទិន្នន័យមិនឡើងទៅឧបករណ៍ផ្សេង។</p>
+            <p class="mt-2 text-xs font-mono break-words bg-white/70 border border-rose-200 rounded-lg px-2.5 py-1.5" id="cloud-warning-detail"></p>
+            <p class="mt-2 text-xs">ពិនិត្យ៖ Firebase → Authentication (បើក Anonymous), Firestore Database (បានបង្កើត) និង Rules (អនុញ្ញាតអាន/សរសេរ)។</p>
+          </div>
+        </div>
+      </div>
       
       <!-- Hero Welcome Banner -->
       <section class="mb-8 rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
@@ -652,14 +665,34 @@
         </button>
       </div>
 
-      <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+      <div class="px-6 pt-6">
+        <button type="button" id="admin-google-btn" onclick="handleGoogleAdminLogin()" class="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-slate-700 text-sm font-semibold transition">
+          <svg class="w-4 h-4" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+          <span>ចូលតាម Google (មាន 2-Step Verification)</span>
+        </button>
+        <div class="flex items-center gap-3 mt-5 text-[11px] text-slate-400"><span class="flex-1 h-px bg-stone-200"></span><span>ឬចូលតាមអ៊ីមែល</span><span class="flex-1 h-px bg-stone-200"></span></div>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="p-6 pt-4 space-y-4">
         <div>
-          <label class="block text-sm font-semibold text-slate-700 mb-1.5">បញ្ចូលលេខសម្ងាត់ Admin <span class="text-rose-500">*</span></label>
-          <input 
-            type="password" 
-            id="admin-password-input" 
-            required 
-            placeholder="••••••••" 
+          <label for="admin-email-input" class="block text-sm font-semibold text-slate-700 mb-1.5">អ៊ីមែល Admin <span class="text-rose-500">*</span></label>
+          <input
+            type="email"
+            id="admin-email-input"
+            required
+            autocomplete="username"
+            placeholder="admin@example.com"
+            class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-sm outline-none transition"
+          />
+        </div>
+        <div>
+          <label for="admin-password-input" class="block text-sm font-semibold text-slate-700 mb-1.5">លេខសម្ងាត់ Admin <span class="text-rose-500">*</span></label>
+          <input
+            type="password"
+            id="admin-password-input"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
             class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-sm outline-none transition"
           />
         </div>
@@ -884,7 +917,7 @@
   =========================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = "digitallibrary-4a135";
@@ -907,31 +940,6 @@
 
     const getBooksCollection = () => collection(db, 'artifacts', appId, 'public', 'data', 'books');
     const getCommentsCollection = () => collection(db, 'artifacts', appId, 'public', 'data', 'comments');
-    const getConfigDocRef = () => doc(db, 'artifacts', appId, 'public', 'data', 'library_config', 'admin_settings');
-
-    const INITIAL_SAMPLE_BOOKS = [
-      {
-        title: "អាថ៌កំបាំងស្ថាបត្យកម្មប្រាសាទអង្គរ",
-        author: "សាស្ត្រាចារ្យ វង្ស សុធារ៉ា (សម្រង់)",
-        category: "ប្រវត្តិសាស្ត្រ",
-        coverGradient: "from-amber-800 via-orange-900 to-stone-900",
-        coverUrl: "",
-        pdfUrl: "",
-        pdfFiles: [],
-        audioUrl: "",
-        audioFiles: [],
-        views: 0,
-        likes: 0,
-        description: "ស្វែងយល់ពីបច្ចេកទេសសាងសង់ ប្រព័ន្ធធារាសាស្ត្រដ៏អស្ចារ្យ និងសិល្បៈចម្លាក់ក្បាច់រចនានៃប្រាសាទអង្គរវត្តក្នុងសម័យមហានគរ។",
-        createdAt: Date.now() - 40000,
-        chapters: [
-          {
-            title: "ជំពូកទី 1៖ ការជ្រើសរើសទីតាំង និងគ្រឹះប្រាសាទ",
-            contentUrl: "https://raw.githubusercontent.com/username/repo/main/novels/sample_ch1.txt"
-          }
-        ]
-      }
-    ];
 
     let allBooks = [];
     let allComments = [];
@@ -942,8 +950,23 @@
     let likedBooks = JSON.parse(localStorage.getItem('khmer_lib_liked_books') || '[]');
     let lastRead = JSON.parse(localStorage.getItem('khmer_lib_last_read') || 'null');
 
-    let isAdmin = sessionStorage.getItem('khmer_lib_is_admin') === 'true';
-    let adminPasscode = localStorage.getItem('khmer_lib_admin_pass') || 'adminmuoy2';
+    // ==========================================
+    // សុវត្ថិភាព Admin: ប្រើ Firebase Authentication (Email + Password)
+    // UID នេះមិនមែនជាសម្ងាត់ទេ។ ត្រូវដាក់ដូចគ្នានៅក្នុង Firestore Rules។
+    // យក UID ពី Firebase Console → Authentication → Users → ជួរ "User UID"
+    // ==========================================
+    // បញ្ជី UID របស់ Admin។ បន្ទាប់ពីចូលតាម Google ជោគជ័យ សូមដាក់តែ UID របស់ Google ហើយលុប UID អ៊ីមែល/លេខសម្ងាត់ចេញ។
+    const ADMIN_UIDS = [
+      'gzbWVDaM41ZyWIeVgEcY8ICxpXx1'   // គណនីអ៊ីមែល/លេខសម្ងាត់ (បណ្តោះអាសន្ន)
+    ];
+
+    // isAdmin មានតម្លៃពី Firebase Auth ប៉ុណ្ណោះ (មិនអាចកែដោយ sessionStorage/localStorage បានទៀតទេ)
+    // ការការពារពិតប្រាកដគឺ Firestore Rules; តម្លៃនេះគ្រាន់តែបង្ហាញ/លាក់ប៊ូតុងប៉ុណ្ណោះ។
+    let isAdmin = false;
+
+    // សម្អាតលេខសម្ងាត់ចាស់ៗក្នុង browser (ប្រព័ន្ធចាស់ត្រូវបានលុបចោល)
+    localStorage.removeItem('khmer_lib_admin_pass');
+    sessionStorage.removeItem('khmer_lib_is_admin');
 
     let activeDetailBookId = null;
     let selectedCommentRating = 5;
@@ -1405,65 +1428,87 @@
         auth = getAuth(app);
         db = getFirestore(app);
 
-        await signInAnonymously(auth);
+        // រង់ចាំ Firebase ស្តារ session ចាស់ (Admin ដែលបាន login រួច) មុន
+        await auth.authStateReady();
+        if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
         currentUser = auth.currentUser;
 
-        await syncAdminConfig();
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          const admin = !!user && !user.isAnonymous && ADMIN_UIDS.includes(user.uid);
+          if (admin !== isAdmin) {
+            isAdmin = admin;
+            updateAdminUI();
+          }
+        });
+
         subscribeToBooks();
         subscribeToComments();
 
       } catch (err) {
-        console.warn("កំពុងប្រើប្រាស់ប្រព័ន្ធរក្សាទុកក្នុង Browser (Local Storage Mode):", err);
-        activateLocalFallbackMode();
+        console.warn("មិនអាចភ្ជាប់ Firebase (Local Mode):", err);
+        activateLocalFallbackMode(err);
       }
     }
 
-    function activateLocalFallbackMode() {
-      useLocalFallback = true;
-      const savedBooks = JSON.parse(localStorage.getItem('khmer_lib_local_books') || 'null');
-      if (savedBooks && savedBooks.length > 0) {
-        allBooks = savedBooks;
-      } else {
-        allBooks = INITIAL_SAMPLE_BOOKS.map((b, idx) => ({ ...b, id: 'local_book_' + idx }));
-        localStorage.setItem('khmer_lib_local_books', JSON.stringify(allBooks));
+    // បង្ហាញផ្ទាំងព្រមានក្រហម ជាមួយលេខកូដ error ពិត (ឧ. permission-denied, auth/operation-not-allowed)
+    function showCloudBanner(err) {
+      const banner = document.getElementById('cloud-warning-banner');
+      const detail = document.getElementById('cloud-warning-detail');
+      if (!banner) return;
+      const code = err && (err.code || err.name) ? err.code || err.name : 'unknown-error';
+      const msg = err && err.message ? err.message : '';
+      if (detail) detail.textContent = `${code}${msg ? ' — ' + msg : ''}`;
+      banner.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Local Mode = អានតែទិន្នន័យចាស់ក្នុង browser នេះប៉ុណ្ណោះ។ ការសរសេរត្រូវបានបិទ (ទាមទារ Cloud)។
+    function cloudWriteBlocked() {
+      if (useLocalFallback || !db) {
+        showToast('មិនបានភ្ជាប់ Cloud ទេ — មិនអាចរក្សាទុកបានឡើយ');
+        return true;
       }
-      allComments = JSON.parse(localStorage.getItem('khmer_lib_local_comments') || '[]');
-      
+      return false;
+    }
+
+    function activateLocalFallbackMode(err) {
+      useLocalFallback = true;
+      try {
+        const savedBooks = JSON.parse(localStorage.getItem('khmer_lib_local_books') || 'null');
+        allBooks = Array.isArray(savedBooks) ? savedBooks : [];
+        allComments = JSON.parse(localStorage.getItem('khmer_lib_local_comments') || '[]');
+      } catch (_) {
+        allBooks = [];
+        allComments = [];
+      }
+
+      showCloudBanner(err);
       document.getElementById('loading-state').classList.add('hidden');
       renderLibrary();
       renderContinueReading();
+      handleDeepLink();
     }
 
-    async function syncAdminConfig() {
-      if (useLocalFallback) return;
-      try {
-        const snap = await getDoc(getConfigDocRef());
-        if (snap.exists() && snap.data().passcode) {
-          adminPasscode = snap.data().passcode;
-          localStorage.setItem('khmer_lib_admin_pass', adminPasscode);
-        } else {
-          await setDoc(getConfigDocRef(), { passcode: adminPasscode }, { merge: true });
-        }
-      } catch (e) {
-        console.warn("ប្រើប្រាស់លេខសម្ងាត់ក្នុង Browser:", e);
+    // បើកសៀវភៅដោយស្វ័យប្រវត្តិពីតំណចែករំលែក ?book=ID
+    let deepLinkHandled = false;
+    function handleDeepLink() {
+      if (deepLinkHandled) return;
+      const id = new URLSearchParams(window.location.search).get('book');
+      if (!id) { deepLinkHandled = true; return; }
+      if (allBooks.some(b => b.id === id)) {
+        deepLinkHandled = true;
+        openBookDetailModal(id);
       }
     }
 
-    let hasAttemptedSeeding = false;
-
     function subscribeToBooks() {
-      onSnapshot(getBooksCollection(), async (snapshot) => {
-        if (snapshot.empty && !hasAttemptedSeeding) {
-          hasAttemptedSeeding = true;
-          for (const sampleBook of INITIAL_SAMPLE_BOOKS) {
-            await addDoc(getBooksCollection(), sampleBook);
-          }
-          return;
-        }
-
+      onSnapshot(getBooksCollection(), (snapshot) => {
         const fetched = [];
         snapshot.forEach(docSnap => {
-          fetched.push({ id: docSnap.id, ...docSnap.data() });
+          fetched.push({ ...docSnap.data(), id: docSnap.id });
         });
 
         fetched.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1472,9 +1517,10 @@
         document.getElementById('loading-state').classList.add('hidden');
         renderLibrary();
         renderContinueReading();
+        handleDeepLink();
       }, (error) => {
-        console.warn("ប្តូរទៅប្រើ Local Fallback ដោយសារ Firestore Rules:", error);
-        activateLocalFallbackMode();
+        console.warn("មិនអាចអានសៀវភៅពី Cloud (Firestore Rules?):", error);
+        activateLocalFallbackMode(error);
       });
     }
 
@@ -1482,7 +1528,8 @@
       onSnapshot(getCommentsCollection(), (snapshot) => {
         const fetched = [];
         snapshot.forEach(docSnap => {
-          fetched.push({ id: docSnap.id, ...docSnap.data() });
+          // id ពិតរបស់ document ត្រូវសរសេរចុងក្រោយ កុំឱ្យ field id ក្នុងទិន្នន័យចាស់សរសេរជាន់
+          fetched.push({ ...docSnap.data(), id: docSnap.id });
         });
         fetched.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         allComments = fetched;
@@ -1493,6 +1540,7 @@
         }
       }, (error) => {
         console.warn("មិនអាចទាញយកមតិយោបល់:", error);
+        showCloudBanner(error);
       });
     }
 
@@ -1526,63 +1574,121 @@
       document.getElementById('admin-login-error').classList.add('hidden');
       document.getElementById('admin-password-input').value = '';
       document.getElementById('admin-login-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+      setTimeout(() => document.getElementById('admin-email-input').focus(), 100);
     };
 
     window.closeAdminLoginModal = function() {
       document.getElementById('admin-login-modal').classList.add('hidden');
     };
 
-    window.handleAdminLogin = function(e) {
+    window.handleAdminLogin = async function(e) {
       e.preventDefault();
-      const entered = document.getElementById('admin-password-input').value.trim();
-      if (entered === adminPasscode) {
-        isAdmin = true;
-        sessionStorage.setItem('khmer_lib_is_admin', 'true');
+      const errBox = document.getElementById('admin-login-error');
+      errBox.classList.add('hidden');
+
+      if (!auth) {
+        errBox.textContent = 'មិនទាន់ភ្ជាប់ Firebase ទេ។ សូមផ្ទុកទំព័រឡើងវិញ។';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const email = document.getElementById('admin-email-input').value.trim();
+      const password = document.getElementById('admin-password-input').value;
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        if (!ADMIN_UIDS.includes(cred.user.uid)) {
+          // គណនីត្រឹមត្រូវ ប៉ុន្តែមិនមែន Admin → ចាកចេញ ហើយត្រឡប់ជាអ្នកអានធម្មតា
+          await signOut(auth);
+          await signInAnonymously(auth);
+          errBox.textContent = 'គណនីនេះមិនមានសិទ្ធិជា Admin ទេ។';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        document.getElementById('admin-password-input').value = '';
         closeAdminLoginModal();
-        updateAdminUI();
         showToast('ចូលប្រើប្រាស់ក្នុងនាម Admin បានជោគជ័យ!');
-      } else {
-        document.getElementById('admin-login-error').classList.remove('hidden');
+      } catch (err) {
+        console.warn('Admin login failed:', err);
+        const tooMany = err && err.code === 'auth/too-many-requests';
+        errBox.textContent = tooMany
+          ? 'ព្យាយាមច្រើនពេក។ សូមរង់ចាំបន្តិច ហើយសាកល្បងម្តងទៀត។'
+          : 'អ៊ីមែល ឬលេខសម្ងាត់មិនត្រឹមត្រូវទេ! សូមព្យាយាមម្តងទៀត។';
+        errBox.classList.remove('hidden');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     };
 
-    window.logoutAdmin = function() {
-      isAdmin = false;
-      sessionStorage.removeItem('khmer_lib_is_admin');
-      updateAdminUI();
+    window.handleGoogleAdminLogin = async function() {
+      const errBox = document.getElementById('admin-login-error');
+      errBox.classList.add('hidden');
+      if (!auth) {
+        errBox.textContent = 'មិនទាន់ភ្ជាប់ Firebase ទេ។ សូមផ្ទុកទំព័រឡើងវិញ។';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      const btn = document.getElementById('admin-google-btn');
+      if (btn) btn.disabled = true;
+      try {
+        const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+        if (!ADMIN_UIDS.includes(cred.user.uid)) {
+          const uid = cred.user.uid;
+          const mail = cred.user.email || '';
+          await signOut(auth);
+          await signInAnonymously(auth);
+          // បង្ហាញ UID ដើម្បីឱ្យម្ចាស់ចម្លងទៅដាក់ក្នុង ADMIN_UIDS និង Firestore Rules
+          errBox.textContent = 'គណនី Google នេះ (' + mail + ') មិនទាន់ជា Admin ទេ។ UID របស់វា៖ ' + uid;
+          errBox.classList.remove('hidden');
+          return;
+        }
+        closeAdminLoginModal();
+        showToast('ចូលប្រើប្រាស់ក្នុងនាម Admin បានជោគជ័យ!');
+      } catch (err) {
+        console.warn('Google login failed:', err);
+        const code = (err && err.code) || 'error';
+        errBox.textContent = code === 'auth/popup-closed-by-user'
+          ? 'អ្នកបានបិទផ្ទាំង Google។'
+          : code === 'auth/unauthorized-domain'
+          ? 'Domain នេះមិនទាន់ត្រូវបានអនុញ្ញាតក្នុង Firebase (Authentication → Settings → Authorized domains)។'
+          : 'ចូលតាម Google មិនបានទេ (' + code + ')';
+        errBox.classList.remove('hidden');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    };
+
+    window.logoutAdmin = async function() {
+      try {
+        await signOut(auth);
+        await signInAnonymously(auth);
+      } catch (err) {
+        console.warn('Logout error:', err);
+      }
       showToast('បានចាកចេញពីគណនី Admin');
     };
 
-    window.openAdminSettingsModal = function() {
-      if (!isAdmin) return;
-      document.getElementById('new-admin-password-input').value = adminPasscode;
-      document.getElementById('admin-settings-modal').classList.remove('hidden');
+    // ប៊ូតុងការកំណត់ (⚙) → ផ្ញើអ៊ីមែលកំណត់លេខសម្ងាត់ថ្មីទៅ Admin
+    window.openAdminSettingsModal = async function() {
+      if (!isAdmin || !auth.currentUser || !auth.currentUser.email) return;
+      try {
+        await sendPasswordResetEmail(auth, auth.currentUser.email);
+        showToast('បានផ្ញើអ៊ីមែលប្តូរលេខសម្ងាត់ទៅ ' + auth.currentUser.email);
+      } catch (err) {
+        console.warn(err);
+        showToast('ផ្ញើអ៊ីមែលមិនបានទេ (' + (err.code || 'error') + ')');
+      }
     };
 
     window.closeAdminSettingsModal = function() {
       document.getElementById('admin-settings-modal').classList.add('hidden');
     };
 
-    window.handleUpdateAdminPassword = async function(e) {
-      e.preventDefault();
-      if (!isAdmin) return;
-      const newPass = document.getElementById('new-admin-password-input').value.trim();
-      if (newPass.length < 4) return;
-
-      adminPasscode = newPass;
-      localStorage.setItem('khmer_lib_admin_pass', newPass);
-
-      if (!useLocalFallback && db) {
-        try {
-          await setDoc(getConfigDocRef(), { passcode: newPass }, { merge: true });
-        } catch (err) {
-          console.warn("រក្សាទុកលេខសម្ងាត់:", err);
-        }
-      }
-
+    window.handleUpdateAdminPassword = function(e) {
+      if (e) e.preventDefault();
       closeAdminSettingsModal();
-      showToast('បានផ្លាស់ប្តូរលេខសម្ងាត់ Admin ថ្មីជោគជ័យ!');
     };
 
     const CATEGORIES = ['ទាំងអស់', 'រឿងប្រលោមលោក', 'ប្រវត្តិសាស្ត្រ', 'អប់រំ និងភាសា', 'អភិវឌ្ឍន៍ខ្លួន'];
@@ -1861,7 +1967,7 @@ const coverVisual = book.coverUrl
                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
                  <span>កែសម្រួល</span>
                </button>
-               <button onclick="confirmDeleteBook('${book.id}', '${escapeHTML(book.title)}')" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="លុបសៀវភៅ">
+               <button onclick="confirmDeleteBook('${book.id}')" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="លុបសៀវភៅ">
                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                </button>
              </div>`
@@ -2120,8 +2226,8 @@ const coverVisual = book.coverUrl
       const btn = document.getElementById('submit-comment-btn');
       btn.disabled = true;
 
+      // មិនដាក់ field id ក្នុង document ទេ (id ពិតគឺ id របស់ document ខ្លួនឯង)
       const newComment = {
-        id: 'comment_' + Date.now(),
         bookId: activeDetailBookId,
         userName: userName,
         rating: selectedCommentRating,
@@ -2130,23 +2236,13 @@ const coverVisual = book.coverUrl
       };
 
       try {
-        if (!useLocalFallback && db) {
-          await addDoc(getCommentsCollection(), newComment);
-        } else {
-          allComments.unshift(newComment);
-          localStorage.setItem('khmer_lib_local_comments', JSON.stringify(allComments));
-          renderDetailComments(activeDetailBookId);
-          renderLibrary();
-        }
+        if (cloudWriteBlocked()) return;
+        await addDoc(getCommentsCollection(), newComment);
         document.getElementById('comment-text').value = '';
         showToast('អរគុណ! មតិយោបល់ត្រូវបានបង្ហោះ');
       } catch (err) {
-        allComments.unshift(newComment);
-        localStorage.setItem('khmer_lib_local_comments', JSON.stringify(allComments));
-        renderDetailComments(activeDetailBookId);
-        renderLibrary();
-        document.getElementById('comment-text').value = '';
-        showToast('មតិយោបល់ត្រូវបានរក្សាទុក!');
+        console.error("Error posting comment:", err);
+        showToast('បង្ហោះមតិយោបល់មិនបានទេ (' + (err.code || 'error') + ')');
       } finally {
         btn.disabled = false;
       }
@@ -2211,18 +2307,13 @@ const coverVisual = book.coverUrl
 
     window.deleteComment = async function(commentId) {
       if (!isAdmin) return;
+      if (cloudWriteBlocked()) return;
       try {
-        if (!useLocalFallback && db) {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'comments', commentId));
-        } else {
-          allComments = allComments.filter(c => c.id !== commentId);
-          localStorage.setItem('khmer_lib_local_comments', JSON.stringify(allComments));
-          if (activeDetailBookId) renderDetailComments(activeDetailBookId);
-          renderLibrary();
-        }
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'comments', commentId));
         showToast('បានលុបមតិយោបល់');
       } catch (err) {
         console.error(err);
+        showToast('លុបមតិយោបល់មិនបានទេ (' + (err.code || 'error') + ')');
       }
     };
 
@@ -2407,11 +2498,13 @@ const coverVisual = book.coverUrl
         return;
       }
 
+      if (cloudWriteBlocked()) return;
+
       const saveBtn = document.getElementById('save-book-btn');
       saveBtn.disabled = true;
 
       try {
-        if (!useLocalFallback && db) {
+        {
           if (editId) {
             await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'books', editId), {
               title, author, category, coverUrl, pdfUrl, pdfFiles, audioUrl, audioFiles, description, chapters, updatedAt: Date.now()
@@ -2428,40 +2521,21 @@ const coverVisual = book.coverUrl
             });
             showToast('បានផុសសៀវភៅថ្មីជោគជ័យ!');
           }
-        } else {
-          if (editId) {
-            const idx = allBooks.findIndex(b => b.id === editId);
-            if (idx !== -1) {
-              allBooks[idx] = { ...allBooks[idx], title, author, category, coverUrl, pdfUrl, pdfFiles, audioUrl, audioFiles, description, chapters };
-            }
-            showToast('បានកែសម្រួលសៀវភៅជោគជ័យ!');
-          } else {
-            const randomGrad = COVER_GRADIENTS[Math.floor(Math.random() * COVER_GRADIENTS.length)];
-            allBooks.unshift({
-              id: 'local_book_' + Date.now(),
-              title, author, category, coverUrl, pdfUrl, pdfFiles, audioUrl, audioFiles, description, chapters,
-              views: 0,
-              likes: 0,
-              coverGradient: randomGrad,
-              createdAt: Date.now()
-            });
-            showToast('បានផុសសៀវភៅថ្មីជោគជ័យ!');
-          }
-          localStorage.setItem('khmer_lib_local_books', JSON.stringify(allBooks));
-          renderLibrary();
         }
 
         closeBookEditorModal();
       } catch (err) {
         console.error("Error saving book:", err);
-        showToast('មានបញ្ហាក្នុងការរក្សាទុកសៀវភៅ');
+        showToast('រក្សាទុកសៀវភៅមិនបានទេ (' + (err.code || 'error') + ')');
       } finally {
         saveBtn.disabled = false;
       }
     };
 
-    window.confirmDeleteBook = function(bookId, bookTitle) {
+    window.confirmDeleteBook = function(bookId) {
       if (!isAdmin) return;
+      const bookObj = allBooks.find(b => b.id === bookId);
+      const bookTitle = bookObj ? bookObj.title : '';
       const modal = document.getElementById('confirm-modal');
       document.getElementById('confirm-modal-title').textContent = 'លុបសៀវភៅចេញពីបណ្ណាល័យ?';
       document.getElementById('confirm-modal-msg').textContent = `តើអ្នកពិតជាចង់លុបសៀវភៅ "${bookTitle}" មែនទេ?`;
@@ -2469,18 +2543,13 @@ const coverVisual = book.coverUrl
       const yesBtn = document.getElementById('confirm-modal-yes-btn');
       yesBtn.onclick = async () => {
         closeConfirmModal();
+        if (cloudWriteBlocked()) return;
         try {
-          if (!useLocalFallback && db) {
-            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'books', bookId));
-          } else {
-            allBooks = allBooks.filter(b => b.id !== bookId);
-            localStorage.setItem('khmer_lib_local_books', JSON.stringify(allBooks));
-            renderLibrary();
-          }
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'books', bookId));
           showToast('បានលុបសៀវភៅរួចរាល់');
         } catch (err) {
           console.error(err);
-          showToast('មិនអាចលុបសៀវភៅបានទេ');
+          showToast('មិនអាចលុបសៀវភៅបានទេ (' + (err.code || 'error') + ')');
         }
       };
 
@@ -2598,8 +2667,10 @@ const coverVisual = book.coverUrl
       }
     };
 
+    let chapterRenderToken = 0;
     async function renderCurrentChapterContent() {
       if (!activeReaderBook) return;
+      const myToken = ++chapterRenderToken;
       const totalChapters = activeReaderBook.chapters.length;
       const chapter = activeReaderBook.chapters[activeChapterIndex];
 
@@ -2628,6 +2699,9 @@ const coverVisual = book.coverUrl
       } else {
         fullText = chapter.content || 'គ្មានអត្ថបទ។';
       }
+
+      // អ្នកអានបានប្តូរជំពូកផ្សេងរួចហើយ ឬបិទសៀវភៅ → បោះបង់លទ្ធផលចាស់នេះ
+      if (myToken !== chapterRenderToken || !activeReaderBook) return;
 
       const paragraphs = fullText.split('\n').filter(p => p.trim() !== '');
       contentBody.innerHTML = paragraphs.map(p => `<p class="indent-8">${escapeHTML(p)}</p>`).join('');
