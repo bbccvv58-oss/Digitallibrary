@@ -2385,6 +2385,20 @@ const coverVisual = book.coverUrl
       document.getElementById('book-editor-modal').classList.add('hidden');
     };
 
+    window.moveChapterBlock = function(btn, direction) {
+      const block = btn.closest('.chapter-input-block');
+      const container = document.getElementById('chapters-builder-container');
+      if (!block || !container) return;
+
+      if (direction === -1 && block.previousElementSibling) {
+        container.insertBefore(block, block.previousElementSibling);
+        renumberChapterBlocks();
+      } else if (direction === 1 && block.nextElementSibling) {
+        container.insertBefore(block.nextElementSibling, block);
+        renumberChapterBlocks();
+      }
+    };
+
     window.addChapterInputBlock = function(chTitle = '', chUrl = '') {
       const container = document.getElementById('chapters-builder-container');
       const index = container.children.length + 1;
@@ -2392,14 +2406,22 @@ const coverVisual = book.coverUrl
       const block = document.createElement('div');
       block.className = 'chapter-input-block p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3 relative';
       block.innerHTML = `
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <span class="chapter-number-badge text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">
             ជំពូកទី ${toKhmerNum(index)}
           </span>
-          <button type="button" onclick="removeChapterInputBlock(this)" class="text-xs text-rose-500 hover:text-rose-700 font-medium flex items-center gap-1">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            <span>លុបជំពូកនេះ</span>
-          </button>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="moveChapterBlock(this, -1)" title="ឡើងលើ" class="chapter-move-up px-2 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-slate-700 text-xs font-bold transition">
+              ↑
+            </button>
+            <button type="button" onclick="moveChapterBlock(this, 1)" title="ចុះក្រោម" class="chapter-move-down px-2 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-slate-700 text-xs font-bold transition">
+              ↓
+            </button>
+            <button type="button" onclick="removeChapterInputBlock(this)" class="ml-1 text-xs text-rose-500 hover:text-rose-700 font-medium flex items-center gap-1 px-1.5 py-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>លុបជំពូកនេះ</span>
+            </button>
+          </div>
         </div>
         <div>
           <input type="text" class="chapter-title-field w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white focus:border-emerald-600 text-sm font-medium outline-none" required placeholder="ចំណងជើងជំពូក (ឧទាហរណ៍៖ ជំពូកទី 1៖ ការចាប់ផ្តើម)" value="${escapeHTML(chTitle)}" />
@@ -2429,6 +2451,18 @@ const coverVisual = book.coverUrl
       const blocks = document.querySelectorAll('#chapters-builder-container .chapter-input-block');
       blocks.forEach((blk, i) => {
         blk.querySelector('.chapter-number-badge').textContent = `ជំពូកទី ${toKhmerNum(i + 1)}`;
+        const upBtn = blk.querySelector('.chapter-move-up');
+        const downBtn = blk.querySelector('.chapter-move-down');
+        if (upBtn) {
+          upBtn.disabled = i === 0;
+          upBtn.classList.toggle('opacity-35', i === 0);
+          upBtn.classList.toggle('pointer-events-none', i === 0);
+        }
+        if (downBtn) {
+          downBtn.disabled = i === blocks.length - 1;
+          downBtn.classList.toggle('opacity-35', i === blocks.length - 1);
+          downBtn.classList.toggle('pointer-events-none', i === blocks.length - 1);
+        }
       });
     }
 
