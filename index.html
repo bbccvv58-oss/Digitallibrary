@@ -1009,28 +1009,75 @@
     // ==========================================
     // VIEW COUNTER, LIKE & SHARE FUNCTIONS
     // ==========================================
-    async function incrementBookViews(bookId) {
-      if (!bookId) return;
-      const viewedKey = `khmer_lib_viewed_${bookId}`;
-      if (sessionStorage.getItem(viewedKey)) return;
-      sessionStorage.setItem(viewedKey, '1');
+    function getDeviceId() {
+      const storageKey = 'khmer_lib_device_id';
+      let deviceId = localStorage.getItem(storageKey);
 
-      const book = allBooks.find(b => b.id === bookId);
-      if (book) {
-        book.views = (Number(book.views) || 0) + 1;
+      if (!deviceId) {
+        const rawInfo = [
+          navigator.platform || '',
+          navigator.language || '',
+          screen.width || 0,
+          screen.height || 0,
+          Intl.DateTimeFormat().resolvedOptions().timeZone || ''
+        ].join('|');
+
+        let hash = 0;
+        for (let i = 0; i < rawInfo.length; i++) {
+          hash = ((hash << 5) - hash) + rawInfo.charCodeAt(i);
+          hash |= 0;
+        }
+
+        const randPart = Math.random().toString(36).slice(2, 10);
+        deviceId = `dev_${Math.abs(hash).toString(36)}_${randPart}_${Date.now().toString(36)}`;
+        localStorage.setItem(storageKey, deviceId);
       }
 
-      try {
-        if (!useLocalFallback && db) {
-          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'books', bookId), {
-            views: increment(1)
-          });
-        } else {
+      return deviceId;
+    }
+
+    async function incrementBookViews(bookId) {
+      if (!bookId) return;
+
+      const deviceId = getDeviceId();
+      const viewedByDeviceKey = 'khmer_lib_device_viewed_books';
+      const viewedBooks = JSON.parse(localStorage.getItem(viewedByDeviceKey) || '[]');
+
+      if (viewedBooks.includes(bookId)) return;
+
+      if (useLocalFallback || !db) {
+        viewedBooks.push(bookId);
+        localStorage.setItem(viewedByDeviceKey, JSON.stringify(viewedBooks));
+
+        const book = allBooks.find(b => b.id === bookId);
+        if (book) {
+          book.views = (Number(book.views) || 0) + 1;
           localStorage.setItem('khmer_lib_local_books', JSON.stringify(allBooks));
           renderLibrary();
         }
+        return;
+      }
+
+      try {
+        const deviceViewRef = doc(db, 'artifacts', appId, 'public', 'data', 'book_views', `${bookId}_${deviceId}`);
+        const viewSnap = await getDoc(deviceViewRef);
+
+        viewedBooks.push(bookId);
+        localStorage.setItem(viewedByDeviceKey, JSON.stringify(viewedBooks));
+
+        if (!viewSnap.exists()) {
+          await setDoc(deviceViewRef, {
+            bookId,
+            deviceId,
+            viewedAt: Date.now()
+          });
+
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'books', bookId), {
+            views: increment(1)
+          });
+        }
       } catch (err) {
-        console.warn("មិនអាចបង្កើនចំនួនអ្នកចូលមើល:", err);
+        console.warn("មិនអាចកត់ត្រា Viewer ពិតបានទេ:", err);
       }
     }
 
