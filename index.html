@@ -59,6 +59,53 @@
       background-color: rgba(255, 255, 255, 0.1);
       color: #6ee7b7;
     }
+
+    /* Locked Chapter Teaser Fade */
+    .teaser-fade-overlay {
+      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, #ffffff 95%);
+    }
+    .theme-sepia .teaser-fade-overlay {
+      background: linear-gradient(to bottom, rgba(246,239,226,0) 0%, #f6efe2 95%);
+    }
+    .theme-dark .teaser-fade-overlay {
+      background: linear-gradient(to bottom, rgba(2,6,23,0) 0%, #020617 95%);
+    }
+
+    /* Single Card Login / Sign Up V5 Styles (Adapted for Digital Library) */
+    .reader-auth-card {
+      background: linear-gradient(135deg, #042f2e 0%, #090d16 48%, #064e3b 100%);
+      box-shadow:
+        0 0 0 1px rgba(16, 185, 129, 0.35),
+        0 0 55px rgba(5, 150, 105, 0.35),
+        inset 0 0 40px rgba(6, 78, 59, 0.35);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .reader-center-divider {
+      background: linear-gradient(
+        180deg,
+        rgba(16, 185, 129, 0.25) 0%,
+        rgba(245, 158, 11, 0.9) 25%,
+        rgba(16, 185, 129, 1) 50%,
+        rgba(245, 158, 11, 0.9) 75%,
+        rgba(16, 185, 129, 0.25) 100%
+      );
+      box-shadow:
+        0 0 12px rgba(16, 185, 129, 0.9),
+        0 0 26px rgba(245, 158, 11, 0.5);
+      transform: translateX(-50%) rotate(-12deg);
+      transform-origin: center;
+      height: 115%;
+      top: -7.5%;
+    }
+
+    .slant-bg-signup {
+      clip-path: polygon(0 0, 56% 0, 44% 100%, 0% 100%);
+    }
+
+    .slant-bg-login {
+      clip-path: polygon(44% 0, 100% 0, 100% 100%, 56% 100%);
+    }
   </style>
 </head>
 <body class="bg-stone-50 text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
@@ -361,6 +408,198 @@
 
 
   <!-- ==========================================
+        SINGLE CARD READER AUTH MODAL (រចនាបថ Single Card ថ្មី)
+  =========================================== -->
+  <div id="reader-auth-modal" onclick="if (event.target === this) closeReaderAuthModal()" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-x-hidden">
+    
+    <!-- Single Card Only -->
+    <div id="reader-auth-card" class="reader-auth-card relative w-full max-w-[780px] min-h-[420px] rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 text-white">
+
+      <!-- Close Button -->
+      <button type="button" onclick="closeReaderAuthModal()" aria-label="បិទ" class="absolute top-3.5 right-3.5 z-30 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-100 hover:text-white transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Slanted Dark Contrast Panel (Desktop) -->
+      <div
+        id="reader-slant-backdrop"
+        class="hidden md:block slant-bg-signup pointer-events-none absolute inset-0 bg-gradient-to-br from-[#064e3b]/85 via-[#071917]/85 to-black/95 transition-all duration-500 z-0"
+      ></div>
+
+      <!-- Diagonal Center Glowing Divider (Desktop) -->
+      <div
+        id="reader-center-divider"
+        class="hidden md:block reader-center-divider pointer-events-none absolute left-1/2 w-[2px] z-20 rounded-full transition-transform duration-500"
+      ></div>
+
+      <!-- LEFT HALF -->
+      <div class="relative p-6 sm:p-9 flex flex-col justify-center z-10">
+
+        <!-- HELLO, FRIEND! (Sign Up mode) -->
+        <div id="reader-hello-box" class="text-center px-1 sm:px-3 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-amber-300 flex items-center justify-center mx-auto shadow-inner">
+            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-xl sm:text-[26px] font-extrabold tracking-wide uppercase leading-tight text-white">
+            សួស្តីមិត្តអ្នកអាន!
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed max-w-[250px] mx-auto">
+            ចុះឈ្មោះគណនីឥតគិតថ្លៃ ដើម្បីបើកសោអានជំពូកពិសេសៗទាំងអស់ភ្លាមៗ។
+          </p>
+        </div>
+
+        <!-- LOGIN FORM (Login mode) -->
+        <div id="reader-login-box" class="hidden w-full max-w-[300px] mx-auto space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-center text-white">ចូលគណនី (Login)</h2>
+
+          <button type="button" onclick="handleReaderGoogleLogin()" class="reader-google-trigger w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg border border-emerald-700/60 bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+            <span>បន្តជាមួយ Google</span>
+          </button>
+
+          <form onsubmit="handleReaderCardAuthSubmit(event, 'login')" class="space-y-2.5">
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="email"
+                id="reader-login-email"
+                required
+                placeholder="អ៊ីមែល (Email)"
+                class="w-full pl-9 pr-3 py-2 rounded-lg bg-[#061817]/90 border border-emerald-700/60 text-xs sm:text-sm text-white placeholder-emerald-200/50 focus:outline-none focus:border-emerald-400"
+              />
+            </div>
+
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="password"
+                id="reader-login-password"
+                required
+                minlength="6"
+                placeholder="លេខសម្ងាត់ (Password)"
+                class="w-full pl-9 pr-3 py-2 rounded-lg bg-[#061817]/90 border border-emerald-700/60 text-xs sm:text-sm text-white placeholder-emerald-200/50 focus:outline-none focus:border-emerald-400"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="reader-auth-submit-btn w-full py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-700 hover:brightness-110 shadow-[0_0_18px_rgba(16,185,129,0.45)] transition cursor-pointer"
+            >
+              ចូលគណនីដើម្បីអានបន្ត
+            </button>
+          </form>
+
+          <div class="text-center space-y-1.5 text-[11px] sm:text-xs pt-1">
+            <p class="text-emerald-100/75">
+              មិនទាន់មានគណនីមែនទេ?
+              <button
+                type="button"
+                onclick="switchReaderCardMode('signup')"
+                class="text-amber-300 hover:text-amber-200 font-semibold underline cursor-pointer ml-1"
+              >
+                ចុះឈ្មោះ (Sign Up)
+              </button>
+            </p>
+            <button
+              type="button"
+              onclick="handleReaderForgotPassword()"
+              class="text-emerald-300/90 hover:text-emerald-200 cursor-pointer"
+            >
+              ភ្លេចលេខសម្ងាត់?
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT HALF -->
+      <div class="relative p-6 sm:p-9 flex flex-col justify-center z-10 border-t md:border-t-0 border-emerald-800/40">
+
+        <!-- SIGN UP FORM (Sign Up mode) -->
+        <div id="reader-signup-box" class="w-full max-w-[300px] mx-auto space-y-3.5">
+          <h2 class="text-xl sm:text-2xl font-bold text-center text-white">ចុះឈ្មោះ (Sign Up)</h2>
+
+          <button type="button" onclick="handleReaderGoogleLogin()" class="reader-google-trigger w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg border border-emerald-700/60 bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+            <span>ចុះឈ្មោះតាម Google</span>
+          </button>
+
+          <form onsubmit="handleReaderCardAuthSubmit(event, 'signup')" class="space-y-2.5">
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="text"
+                id="reader-signup-name"
+                required
+                placeholder="ឈ្មោះអ្នកអាន (Username)"
+                class="w-full pl-9 pr-3 py-2 rounded-lg bg-[#061817]/90 border border-emerald-700/60 text-xs sm:text-sm text-white placeholder-emerald-200/50 focus:outline-none focus:border-emerald-400"
+              />
+            </div>
+
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="email"
+                id="reader-signup-email"
+                required
+                placeholder="អ៊ីមែល (Email)"
+                class="w-full pl-9 pr-3 py-2 rounded-lg bg-[#061817]/90 border border-emerald-700/60 text-xs sm:text-sm text-white placeholder-emerald-200/50 focus:outline-none focus:border-emerald-400"
+              />
+            </div>
+
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                type="password"
+                id="reader-signup-password"
+                required
+                minlength="6"
+                placeholder="លេខសម្ងាត់ (យ៉ាងតិច 6 ខ្ទង់)"
+                class="w-full pl-9 pr-3 py-2 rounded-lg bg-[#061817]/90 border border-emerald-700/60 text-xs sm:text-sm text-white placeholder-emerald-200/50 focus:outline-none focus:border-emerald-400"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="reader-auth-submit-btn w-full py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-700 via-teal-600 to-emerald-700 hover:brightness-110 shadow-[0_0_18px_rgba(16,185,129,0.45)] transition cursor-pointer"
+            >
+              ចុះឈ្មោះ និងបើកសោជំពូក
+            </button>
+          </form>
+
+          <p class="text-center text-[11px] sm:text-xs text-emerald-100/75 pt-1">
+            មានគណនីរួចហើយមែនទេ?
+            <button
+              type="button"
+              onclick="switchReaderCardMode('login')"
+              class="text-amber-300 hover:text-amber-200 font-semibold underline cursor-pointer ml-1"
+            >
+              ចូលគណនី (Login)
+            </button>
+          </p>
+        </div>
+
+        <!-- WELCOME BACK! (Login mode) -->
+        <div id="reader-welcome-box" class="hidden text-center px-1 sm:px-3 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/30 text-amber-300 flex items-center justify-center mx-auto shadow-inner">
+            <i data-lucide="lock-open" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-xl sm:text-[26px] font-extrabold tracking-wide uppercase leading-tight text-white">
+            ស្វាគមន៍ការត្រឡប់មកវិញ!
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed max-w-[250px] mx-auto">
+            សូមចូលគណនីរបស់អ្នក ដើម្បីបន្តអានសាច់រឿង និងជំពូកដែលបានចាក់សោ។
+          </p>
+        </div>
+
+        <!-- Shared Error Message Box -->
+        <div id="reader-auth-error" class="hidden mt-3 text-xs font-medium text-rose-200 bg-rose-950/85 border border-rose-500/60 px-3.5 py-2.5 rounded-xl text-center"></div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==========================================
         BOOK DETAILS & LIVE COMMENTS MODAL
   =========================================== -->
   <div id="book-detail-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-5 bg-slate-900/65 backdrop-blur-sm">
@@ -602,9 +841,15 @@
       <article class="max-w-6xl mx-auto">
         <div class="mb-8 pb-6 border-b border-current/10">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span id="reader-chapter-badge" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-emerald-600/15 text-emerald-700">
-              ជំពូកទី 1
-            </span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="reader-chapter-badge" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-emerald-600/15 text-emerald-700">
+                ជំពូកទី 1
+              </span>
+              <span id="reader-locked-pill" class="hidden inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 border border-amber-500/30">
+                <i data-lucide="lock" class="w-3 h-3"></i>
+                <span>ជាប់សោ (Teaser)</span>
+              </span>
+            </div>
             <div id="reader-pdf-list" class="hidden flex flex-wrap items-center gap-1.5"></div>
           </div>
           <h1 id="reader-chapter-title" class="text-2xl sm:text-3xl font-bold font-serif leading-snug">
@@ -614,6 +859,43 @@
 
         <div id="reader-content-body" class="font-serif space-y-4 text-left" style="font-size: 19px; line-height: 1.9;">
           <!-- Paragraphs rendered here -->
+        </div>
+
+        <!-- Locked Chapter Paywall / Login Gate -->
+        <div id="chapter-lock-gate" class="hidden mt-6 mb-4 rounded-2xl border border-emerald-600/25 bg-gradient-to-b from-emerald-950/95 via-slate-900 to-slate-950 text-white p-6 sm:p-10 text-center shadow-xl relative overflow-hidden">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center mx-auto mb-4 shadow-inner">
+            <i data-lucide="lock" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
+            ចូលគណនីដើម្បីបន្តអានជំពូកនេះ
+          </h3>
+          <p class="text-xs sm:text-sm text-sky-300 font-medium mt-1">
+            អត្ថប្រយោជន៍បន្ថែមដែលអ្នកនឹងទទួលបាន៖
+          </p>
+
+          <ul class="mt-5 space-y-2 text-xs sm:text-sm text-slate-200 max-w-md mx-auto text-left">
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>បើកអានជំពូកពិសេសៗទាំងអស់ដោយឥតគិតថ្លៃ</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>រក្សាទុកសៀវភៅដែលចូលចិត្ត និងតាមដានប្រវត្តិអានរបស់អ្នក</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>ចែករំលែកមតិយោបល់ជាមួយអ្នកអានផ្សេងទៀត</span>
+            </li>
+          </ul>
+
+          <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm mx-auto">
+            <button type="button" onclick="openReaderAuthModal('login')" class="w-full py-3 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-bold text-sm shadow-lg shadow-blue-900/40 transition">
+              ចូលគណនី (LOG IN)
+            </button>
+            <button type="button" onclick="openReaderAuthModal('signup')" class="w-full py-3 px-6 rounded-xl border border-slate-600 hover:border-slate-400 hover:bg-white/5 text-slate-200 font-bold text-sm transition">
+              ចុះឈ្មោះ (SIGN UP)
+            </button>
+          </div>
         </div>
 
         <!-- Bottom Chapter Navigation -->
@@ -646,7 +928,7 @@
 
 
   <!-- ==========================================
-        ADMIN LOGIN MODAL (ចូលជា Admin)
+        ADMIN LOGIN MODAL (ចូលជា Admin តាម Ctrl+M)
   =========================================== -->
   <div id="admin-login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
     <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
@@ -755,7 +1037,7 @@
 
 
   <!-- ==========================================
-        ADMIN BOOK EDITOR MODAL (បន្ថែម / កែសម្រួលសៀវភៅ - GitHub Raw URL, PDF & Audio)
+        ADMIN BOOK EDITOR MODAL (បន្ថែម / កែសម្រួលសៀវភៅ - GitHub Raw URL, PDF, Audio & Lock Chapter)
   =========================================== -->
   <div id="book-editor-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden">
@@ -852,12 +1134,12 @@
           <textarea id="book-desc-input" rows="2" required placeholder="សរសេរសេចក្តីសង្ខេបខ្លីអំពីខ្លឹមសារសៀវភៅ..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-sm outline-none transition"></textarea>
         </div>
 
-        <!-- Chapters Builder (Using GitHub Raw URL) -->
+        <!-- Chapters Builder (Using GitHub Raw URL + Lock Chapter Option) -->
         <div class="pt-3 border-t border-stone-200">
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h4 class="text-sm font-bold text-slate-800">ជំពូកសៀវភៅ (Chapters &amp; GitHub Raw Links)</h4>
-              <p class="text-xs text-slate-500">បញ្ចូលតំណភ្ជាប់ GitHub Raw URL របស់ហ្វាលអត្ថបទ `.txt` នីមួយៗ</p>
+              <h4 class="text-sm font-bold text-slate-800">ជំពូកសៀវភៅ (Chapters, GitHub Raw Links &amp; Lock)</h4>
+              <p class="text-xs text-slate-500">បញ្ចូលតំណភ្ជាប់ GitHub Raw URL និងអាចធីក "ចាក់សោជំពូក" ដើម្បីតម្រូវឱ្យអ្នកអាន Login មុនអានពេញ</p>
             </div>
             <button type="button" onclick="addChapterInputBlock()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -913,11 +1195,11 @@
 
 
   <!-- ==========================================
-        FIREBASE & APPLICATION LOGIC (GitHub Raw URL + Multiple PDFs + Audio)
+        FIREBASE & APPLICATION LOGIC (GitHub Raw URL + Multiple PDFs + Audio + Lock Chapter + Single Card Auth)
   =========================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = "digitallibrary-4a135";
@@ -950,21 +1232,14 @@
     let likedBooks = JSON.parse(localStorage.getItem('khmer_lib_liked_books') || '[]');
     let lastRead = JSON.parse(localStorage.getItem('khmer_lib_last_read') || 'null');
 
-    // ==========================================
-    // សុវត្ថិភាព Admin: ប្រើ Firebase Authentication (Email + Password)
-    // UID នេះមិនមែនជាសម្ងាត់ទេ។ ត្រូវដាក់ដូចគ្នានៅក្នុង Firestore Rules។
-    // យក UID ពី Firebase Console → Authentication → Users → ជួរ "User UID"
-    // ==========================================
-    // បញ្ជី UID របស់ Admin។ បន្ទាប់ពីចូលតាម Google ជោគជ័យ សូមដាក់តែ UID របស់ Google ហើយលុប UID អ៊ីមែល/លេខសម្ងាត់ចេញ។
+    // បញ្ជី UID របស់ Admin
     const ADMIN_UIDS = [
-      'gzbWVDaM41ZyWIeVgEcY8ICxpXx1'   // គណនីអ៊ីមែល/លេខសម្ងាត់ (បណ្តោះអាសន្ន)
+      'gzbWVDaM41ZyWIeVgEcY8ICxpXx1'
     ];
 
-    // isAdmin មានតម្លៃពី Firebase Auth ប៉ុណ្ណោះ (មិនអាចកែដោយ sessionStorage/localStorage បានទៀតទេ)
-    // ការការពារពិតប្រាកដគឺ Firestore Rules; តម្លៃនេះគ្រាន់តែបង្ហាញ/លាក់ប៊ូតុងប៉ុណ្ណោះ។
     let isAdmin = false;
+    let isReaderAuthAnimating = false;
 
-    // សម្អាតលេខសម្ងាត់ចាស់ៗក្នុង browser (ប្រព័ន្ធចាស់ត្រូវបានលុបចោល)
     localStorage.removeItem('khmer_lib_admin_pass');
     sessionStorage.removeItem('khmer_lib_is_admin');
 
@@ -982,6 +1257,11 @@
       fontSize: 19,
       lineHeight: '2.05'
     }));
+
+    function canReadLockedChapter() {
+      if (isAdmin) return true;
+      return !!(currentUser && !currentUser.isAnonymous);
+    }
 
     function toKhmerNum(num) {
       return String(num);
@@ -1005,6 +1285,201 @@
         toast.classList.add('translate-y-20', 'opacity-0');
       }, 3000);
     }
+
+    // ==========================================
+    // SINGLE CARD READER ACCOUNT AUTH (FOR LOCKED CHAPTERS)
+    // ==========================================
+    function applyReaderCardLayout(mode) {
+      const helloBox = document.getElementById('reader-hello-box');
+      const loginBox = document.getElementById('reader-login-box');
+      const signupBox = document.getElementById('reader-signup-box');
+      const welcomeBox = document.getElementById('reader-welcome-box');
+      const slantBg = document.getElementById('reader-slant-backdrop');
+      const divider = document.getElementById('reader-center-divider');
+      const errBox = document.getElementById('reader-auth-error');
+
+      if (errBox) errBox.classList.add('hidden');
+
+      if (mode === 'login') {
+        helloBox.classList.add('hidden');
+        signupBox.classList.add('hidden');
+        loginBox.classList.remove('hidden');
+        welcomeBox.classList.remove('hidden');
+        if (slantBg) {
+          slantBg.classList.remove('slant-bg-signup');
+          slantBg.classList.add('slant-bg-login');
+        }
+        if (divider) {
+          divider.style.transform = 'translateX(-50%) rotate(12deg)';
+        }
+      } else {
+        loginBox.classList.add('hidden');
+        welcomeBox.classList.add('hidden');
+        helloBox.classList.remove('hidden');
+        signupBox.classList.remove('hidden');
+        if (slantBg) {
+          slantBg.classList.remove('slant-bg-login');
+          slantBg.classList.add('slant-bg-signup');
+        }
+        if (divider) {
+          divider.style.transform = 'translateX(-50%) rotate(-12deg)';
+        }
+      }
+    }
+
+    window.switchReaderCardMode = function(mode) {
+      if (isReaderAuthAnimating) return;
+      isReaderAuthAnimating = true;
+
+      const card = document.getElementById('reader-auth-card');
+      const slideOutX = mode === 'login' ? '-36px' : '36px';
+      const slideInX = mode === 'login' ? '36px' : '-36px';
+
+      card.style.opacity = '0';
+      card.style.transform = `translateX(${slideOutX})`;
+
+      setTimeout(() => {
+        applyReaderCardLayout(mode);
+
+        card.style.transition = 'none';
+        card.style.transform = `translateX(${slideInX})`;
+
+        requestAnimationFrame(() => {
+          card.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateX(0)';
+          setTimeout(() => {
+            isReaderAuthAnimating = false;
+          }, 500);
+        });
+      }, 240);
+    };
+
+    window.openReaderAuthModal = function(mode = 'login') {
+      const card = document.getElementById('reader-auth-card');
+      card.style.opacity = '1';
+      card.style.transform = 'translateX(0)';
+      isReaderAuthAnimating = false;
+
+      applyReaderCardLayout(mode === 'signup' ? 'signup' : 'login');
+
+      const loginPwd = document.getElementById('reader-login-password');
+      const signupPwd = document.getElementById('reader-signup-password');
+      if (loginPwd) loginPwd.value = '';
+      if (signupPwd) signupPwd.value = '';
+
+      document.getElementById('reader-auth-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    };
+
+    window.closeReaderAuthModal = function() {
+      document.getElementById('reader-auth-modal').classList.add('hidden');
+    };
+
+    window.handleReaderGoogleLogin = async function() {
+      const errBox = document.getElementById('reader-auth-error');
+      errBox.classList.add('hidden');
+      if (!auth) {
+        errBox.textContent = 'មិនទាន់ភ្ជាប់ Firebase ទេ។ សូមផ្ទុកទំព័រឡើងវិញ។';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      const btns = document.querySelectorAll('.reader-google-trigger');
+      btns.forEach(b => b.disabled = true);
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        closeReaderAuthModal();
+        showToast('ចូលគណនីជោគជ័យ! ជំពូកជាប់សោត្រូវបានបើក');
+        if (activeReaderBook) {
+          await renderCurrentChapterContent();
+        }
+      } catch (err) {
+        console.warn('Reader Google login failed:', err);
+        const code = (err && err.code) || 'error';
+        errBox.textContent = code === 'auth/popup-closed-by-user'
+          ? 'អ្នកបានបិទផ្ទាំង Google។'
+          : 'ចូលតាម Google មិនបានទេ (' + code + ')';
+        errBox.classList.remove('hidden');
+      } finally {
+        btns.forEach(b => b.disabled = false);
+      }
+    };
+
+    window.handleReaderCardAuthSubmit = async function(e, mode) {
+      e.preventDefault();
+      const errBox = document.getElementById('reader-auth-error');
+      errBox.classList.add('hidden');
+      if (!auth) {
+        errBox.textContent = 'មិនទាន់ភ្ជាប់ Firebase ទេ។';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const submitBtns = document.querySelectorAll('.reader-auth-submit-btn');
+      submitBtns.forEach(b => b.disabled = true);
+
+      try {
+        if (mode === 'signup') {
+          const displayName = document.getElementById('reader-signup-name').value.trim();
+          const email = document.getElementById('reader-signup-email').value.trim();
+          const password = document.getElementById('reader-signup-password').value;
+
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (displayName && cred.user) {
+            try {
+              await updateProfile(cred.user, { displayName });
+            } catch (_) {}
+          }
+          showToast('ចុះឈ្មោះជោគជ័យ! ជំពូកជាប់សោត្រូវបានបើក');
+        } else {
+          const email = document.getElementById('reader-login-email').value.trim();
+          const password = document.getElementById('reader-login-password').value;
+
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast('ចូលគណនីជោគជ័យ! ជំពូកជាប់សោត្រូវបានបើក');
+        }
+
+        closeReaderAuthModal();
+        if (activeReaderBook) {
+          await renderCurrentChapterContent();
+        }
+      } catch (err) {
+        console.warn('Reader email auth failed:', err);
+        const code = (err && err.code) || '';
+        if (code === 'auth/email-already-in-use') {
+          errBox.textContent = 'អ៊ីមែលនេះមានគណនីរួចហើយ។ សូមចុច "ចូលគណនី (Login)"។';
+        } else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+          errBox.textContent = 'អ៊ីមែល ឬលេខសម្ងាត់មិនត្រឹមត្រូវទេ។';
+        } else if (code === 'auth/weak-password') {
+          errBox.textContent = 'លេខសម្ងាត់ត្រូវមានយ៉ាងតិច 6 ខ្ទង់។';
+        } else {
+          errBox.textContent = 'មានបញ្ហា៖ ' + (code || 'សូមព្យាយាមម្តងទៀត');
+        }
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtns.forEach(b => b.disabled = false);
+      }
+    };
+
+    window.handleReaderForgotPassword = async function() {
+      const errBox = document.getElementById('reader-auth-error');
+      errBox.classList.add('hidden');
+      const email = (document.getElementById('reader-login-email').value || '').trim();
+      if (!email) {
+        errBox.textContent = 'សូមបញ្ចូលអ៊ីមែលរបស់អ្នកក្នុងប្រអប់ខាងលើជាមុនសិន រួចចុច "ភ្លេចលេខសម្ងាត់?"។';
+        errBox.classList.remove('hidden');
+        document.getElementById('reader-login-email').focus();
+        return;
+      }
+      if (!auth) return;
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast('បានផ្ញើតំណប្តូរលេខសម្ងាត់ទៅ ' + email);
+      } catch (err) {
+        errBox.textContent = 'មិនអាចផ្ញើអ៊ីមែលប្តូរលេខសម្ងាត់បានទេ (' + (err.code || 'error') + ')';
+        errBox.classList.remove('hidden');
+      }
+    };
 
     // ==========================================
     // VIEW COUNTER, LIKE & SHARE FUNCTIONS
@@ -1475,7 +1950,6 @@
         auth = getAuth(app);
         db = getFirestore(app);
 
-        // រង់ចាំ Firebase ស្តារ session ចាស់ (Admin ដែលបាន login រួច) មុន
         await auth.authStateReady();
         if (!auth.currentUser) {
           await signInAnonymously(auth);
@@ -1489,6 +1963,9 @@
             isAdmin = admin;
             updateAdminUI();
           }
+          if (activeDetailBookId) {
+            openBookDetailModal(activeDetailBookId);
+          }
         });
 
         subscribeToBooks();
@@ -1500,7 +1977,6 @@
       }
     }
 
-    // បង្ហាញផ្ទាំងព្រមានក្រហម ជាមួយលេខកូដ error ពិត (ឧ. permission-denied, auth/operation-not-allowed)
     function showCloudBanner(err) {
       const banner = document.getElementById('cloud-warning-banner');
       const detail = document.getElementById('cloud-warning-detail');
@@ -1512,7 +1988,6 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // Local Mode = អានតែទិន្នន័យចាស់ក្នុង browser នេះប៉ុណ្ណោះ។ ការសរសេរត្រូវបានបិទ (ទាមទារ Cloud)។
     function cloudWriteBlocked() {
       if (useLocalFallback || !db) {
         showToast('មិនបានភ្ជាប់ Cloud ទេ — មិនអាចរក្សាទុកបានឡើយ');
@@ -1539,7 +2014,6 @@
       handleDeepLink();
     }
 
-    // បើកសៀវភៅដោយស្វ័យប្រវត្តិពីតំណចែករំលែក ?book=ID
     let deepLinkHandled = false;
     function handleDeepLink() {
       if (deepLinkHandled) return;
@@ -1575,7 +2049,6 @@
       onSnapshot(getCommentsCollection(), (snapshot) => {
         const fetched = [];
         snapshot.forEach(docSnap => {
-          // id ពិតរបស់ document ត្រូវសរសេរចុងក្រោយ កុំឱ្យ field id ក្នុងទិន្នន័យចាស់សរសេរជាន់
           fetched.push({ ...docSnap.data(), id: docSnap.id });
         });
         fetched.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1647,7 +2120,6 @@
       try {
         const cred = await signInWithEmailAndPassword(auth, email, password);
         if (!ADMIN_UIDS.includes(cred.user.uid)) {
-          // គណនីត្រឹមត្រូវ ប៉ុន្តែមិនមែន Admin → ចាកចេញ ហើយត្រឡប់ជាអ្នកអានធម្មតា
           await signOut(auth);
           await signInAnonymously(auth);
           errBox.textContent = 'គណនីនេះមិនមានសិទ្ធិជា Admin ទេ។';
@@ -1686,7 +2158,6 @@
           const mail = cred.user.email || '';
           await signOut(auth);
           await signInAnonymously(auth);
-          // បង្ហាញ UID ដើម្បីឱ្យម្ចាស់ចម្លងទៅដាក់ក្នុង ADMIN_UIDS និង Firestore Rules
           errBox.textContent = 'គណនី Google នេះ (' + mail + ') មិនទាន់ជា Admin ទេ។ UID របស់វា៖ ' + uid;
           errBox.classList.remove('hidden');
           return;
@@ -1717,7 +2188,6 @@
       showToast('បានចាកចេញពីគណនី Admin');
     };
 
-    // ប៊ូតុងការកំណត់ (⚙) → ផ្ញើអ៊ីមែលកំណត់លេខសម្ងាត់ថ្មីទៅ Admin
     window.openAdminSettingsModal = async function() {
       if (!isAdmin || !auth.currentUser || !auth.currentUser.email) return;
       try {
@@ -1887,13 +2357,14 @@
         const likesCount = Number(book.likes) || 0;
         const viewsCount = Number(book.views) || 0;
         const chaptersCount = (book.chapters || []).length;
+        const lockedCount = (book.chapters || []).filter(c => !!c.isLocked).length;
         const gradient = book.coverGradient || 'from-emerald-800 via-teal-900 to-slate-900';
         const stats = getBookStats(book.id);
         const pdfList = getBookPdfList(book);
         const audioList = getBookAudioList(book);
         
-const coverVisual = book.coverUrl
-  ? `<img src="${escapeHTML(book.coverUrl)}" alt="${escapeHTML(book.title)}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
+        const coverVisual = book.coverUrl
+          ? `<img src="${escapeHTML(book.coverUrl)}" alt="${escapeHTML(book.title)}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
           : `<div class="w-full h-full bg-gradient-to-br ${gradient} p-5 flex flex-col justify-between relative overflow-hidden">
                <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10"></div>
                <div class="flex items-center justify-between relative z-10">
@@ -2051,6 +2522,7 @@ const coverVisual = book.coverUrl
                   </span>
                   <span>•</span>
                   <span>${toKhmerNum(chaptersCount)} ជំពូក</span>
+                  ${lockedCount > 0 ? `<span>•</span><span class="inline-flex items-center gap-0.5 text-amber-700 font-medium"><i data-lucide="lock" class="w-3 h-3"></i>${toKhmerNum(lockedCount)}</span>` : ''}
                   <span>•</span>
                   <span class="inline-flex items-center gap-1 text-slate-500">
                     <i data-lucide="message-square" class="w-3 h-3"></i>
@@ -2142,6 +2614,7 @@ const coverVisual = book.coverUrl
       incrementBookViews(bookId);
       activeDetailBookId = bookId;
       const stats = getBookStats(bookId);
+      const unlocked = canReadLockedChapter();
 
       document.getElementById('detail-category-badge').textContent = book.category || 'ទូទៅ';
       document.getElementById('detail-title').textContent = book.title;
@@ -2197,20 +2670,31 @@ const coverVisual = book.coverUrl
 
       const chapters = book.chapters || [];
       document.getElementById('detail-chapters-count').textContent = toKhmerNum(chapters.length);
-      document.getElementById('detail-chapters-list').innerHTML = chapters.map((ch, idx) => `
-        <button 
-          onclick="closeBookDetailModal(); openBook('${bookId}', ${idx})" 
-          class="flex items-center justify-between p-3 rounded-xl border border-stone-200 hover:border-emerald-500 hover:bg-emerald-50/50 text-left transition group"
-        >
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-7 h-7 rounded-lg bg-stone-100 group-hover:bg-emerald-700 group-hover:text-white text-slate-600 text-xs font-bold flex items-center justify-center shrink-0 transition">
-              ${toKhmerNum(idx + 1)}
-            </span>
-            <span class="text-sm font-medium text-slate-800 truncate">${escapeHTML(ch.title)}</span>
-          </div>
-          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-700 shrink-0"></i>
-        </button>
-      `).join('');
+      document.getElementById('detail-chapters-list').innerHTML = chapters.map((ch, idx) => {
+        const chLocked = !!ch.isLocked;
+        const lockBadge = chLocked
+          ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md ${unlocked ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700 border border-amber-200/80'} shrink-0">
+               <i data-lucide="${unlocked ? 'unlock' : 'lock'}" class="w-3 h-3"></i>
+             </span>`
+          : '';
+        return `
+          <button 
+            onclick="closeBookDetailModal(); openBook('${bookId}', ${idx})" 
+            class="flex items-center justify-between gap-2 p-3 rounded-xl border border-stone-200 hover:border-emerald-500 hover:bg-emerald-50/50 text-left transition group"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-stone-100 group-hover:bg-emerald-700 group-hover:text-white text-slate-600 text-xs font-bold flex items-center justify-center shrink-0 transition">
+                ${toKhmerNum(idx + 1)}
+              </span>
+              <span class="text-sm font-medium text-slate-800 truncate">${escapeHTML(ch.title)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${lockBadge}
+              <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-emerald-700 shrink-0"></i>
+            </div>
+          </button>
+        `;
+      }).join('');
 
       setCommentRating(5);
       renderDetailComments(bookId);
@@ -2273,7 +2757,6 @@ const coverVisual = book.coverUrl
       const btn = document.getElementById('submit-comment-btn');
       btn.disabled = true;
 
-      // មិនដាក់ field id ក្នុង document ទេ (id ពិតគឺ id របស់ document ខ្លួនឯង)
       const newComment = {
         bookId: activeDetailBookId,
         userName: userName,
@@ -2410,7 +2893,7 @@ const coverVisual = book.coverUrl
 
         if (book.chapters && book.chapters.length > 0) {
           book.chapters.forEach(ch => {
-            addChapterInputBlock(ch.title, ch.contentUrl || '');
+            addChapterInputBlock(ch.title, ch.contentUrl || '', !!ch.isLocked);
           });
         }
       } else {
@@ -2419,7 +2902,7 @@ const coverVisual = book.coverUrl
         document.getElementById('book-editor-form').reset();
         addPdfInputBlock('', '');
         addAudioInputBlock('', '');
-        addChapterInputBlock('ជំពូកទី 1៖ ', '');
+        addChapterInputBlock('ជំពូកទី 1៖ ', '', false);
       }
 
       modal.classList.remove('hidden');
@@ -2446,17 +2929,24 @@ const coverVisual = book.coverUrl
       }
     };
 
-    window.addChapterInputBlock = function(chTitle = '', chUrl = '') {
+    window.addChapterInputBlock = function(chTitle = '', chUrl = '', isLocked = false) {
       const container = document.getElementById('chapters-builder-container');
       const index = container.children.length + 1;
 
       const block = document.createElement('div');
       block.className = 'chapter-input-block p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3 relative';
       block.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="chapter-number-badge text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">
-            ជំពូកទី ${toKhmerNum(index)}
-          </span>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span class="chapter-number-badge text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">
+              ជំពូកទី ${toKhmerNum(index)}
+            </span>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-100/80 border border-amber-300/80 px-2.5 py-1 rounded-lg cursor-pointer select-none">
+              <input type="checkbox" class="chapter-locked-field rounded text-emerald-700 focus:ring-emerald-600" ${isLocked ? 'checked' : ''} />
+              <i data-lucide="lock" class="w-3 h-3 text-amber-700"></i>
+              <span>ចាក់សោជំពូក (Lock)</span>
+            </label>
+          </div>
           <div class="flex items-center gap-1">
             <button type="button" onclick="moveChapterBlock(this, -1)" title="ឡើងលើ" class="chapter-move-up px-2 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-slate-700 text-xs font-bold transition">
               ↑
@@ -2521,9 +3011,6 @@ const coverVisual = book.coverUrl
       'from-rose-800 via-red-900 to-stone-900'
     ];
 
-    // ==========================================
-    // មុខងារ Save Book ជាមួយ GitHub Raw URL, Multiple PDFs & Audio
-    // ==========================================
     window.handleSaveBook = async function(e) {
       e.preventDefault();
       if (!isAdmin) return;
@@ -2569,8 +3056,9 @@ const coverVisual = book.coverUrl
       chapterBlocks.forEach(blk => {
         const cTitle = blk.querySelector('.chapter-title-field').value.trim();
         const cUrl = blk.querySelector('.chapter-url-field').value.trim();
+        const cLocked = !!(blk.querySelector('.chapter-locked-field') && blk.querySelector('.chapter-locked-field').checked);
         if (cTitle && cUrl) {
-          chapters.push({ title: cTitle, contentUrl: cUrl });
+          chapters.push({ title: cTitle, contentUrl: cUrl, isLocked: cLocked });
         }
       });
 
@@ -2585,23 +3073,21 @@ const coverVisual = book.coverUrl
       saveBtn.disabled = true;
 
       try {
-        {
-          if (editId) {
-            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'books', editId), {
-              title, author, category, coverUrl, pdfUrl, pdfFiles, audioUrl, audioFiles, description, chapters, updatedAt: Date.now()
-            });
-            showToast('បានកែសម្រួលសៀវភៅជោគជ័យ!');
-          } else {
-            const randomGrad = COVER_GRADIENTS[Math.floor(Math.random() * COVER_GRADIENTS.length)];
-            await addDoc(getBooksCollection(), {
-              title, author, category, coverUrl, pdfUrl, pdfFiles, audioUrl, audioFiles, description, chapters,
-              views: 0,
-              likes: 0,
-              coverGradient: randomGrad,
-              createdAt: Date.now()
-            });
-            showToast('បានផុសសៀវភៅថ្មីជោគជ័យ!');
-          }
+        if (editId) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'books', editId), {
+            title, author, category, coverUrl, pdfUrl, pdfFiles, audioUrl, audioFiles, description, chapters, updatedAt: Date.now()
+          });
+          showToast('បានកែសម្រួលសៀវភៅជោគជ័យ!');
+        } else {
+          const randomGrad = COVER_GRADIENTS[Math.floor(Math.random() * COVER_GRADIENTS.length)];
+          await addDoc(getBooksCollection(), {
+            title, author, category, coverUrl, pdfUrl, pdfFiles, audioUrl, audioFiles, description, chapters,
+            views: 0,
+            likes: 0,
+            coverGradient: randomGrad,
+            createdAt: Date.now()
+          });
+          showToast('បានផុសសៀវភៅថ្មីជោគជ័យ!');
         }
 
         closeBookEditorModal();
@@ -2669,9 +3155,6 @@ const coverVisual = book.coverUrl
       document.getElementById('continue-reading-section').classList.add('hidden');
     };
 
-    // ==========================================
-    // មុខងារបើកអាន និង Fetch អត្ថបទពី GitHub Raw URL មកបង្ហាញ
-    // ==========================================
     window.openBook = async function(bookId, chapterIndex = 0) {
       const book = allBooks.find(b => b.id === bookId);
       if (!book || !book.chapters || book.chapters.length === 0) return;
@@ -2707,7 +3190,7 @@ const coverVisual = book.coverUrl
 
       const selectEl = document.getElementById('chapter-select');
       selectEl.innerHTML = book.chapters.map((ch, idx) => `
-        <option value="${idx}">${escapeHTML(ch.title)}</option>
+        <option value="${idx}">${ch.isLocked ? '🔒 ' : ''}${escapeHTML(ch.title)}</option>
       `).join('');
 
       await renderCurrentChapterContent();
@@ -2754,11 +3237,19 @@ const coverVisual = book.coverUrl
       const myToken = ++chapterRenderToken;
       const totalChapters = activeReaderBook.chapters.length;
       const chapter = activeReaderBook.chapters[activeChapterIndex];
+      const isGateLocked = !!chapter.isLocked && !canReadLockedChapter();
 
       document.getElementById('chapter-select').value = activeChapterIndex;
       document.getElementById('reader-chapter-badge').textContent = `ជំពូកទី ${toKhmerNum(activeChapterIndex + 1)} នៃ ${toKhmerNum(totalChapters)}`;
-      document.getElementById('reader-chapter-title').textContent = chapter.title;
+      document.getElementById('reader-chapter-title').textContent = isGateLocked
+        ? `${chapter.title} (Teaser)`
+        : chapter.title;
       document.getElementById('bottom-chapter-indicator').textContent = `${toKhmerNum(activeChapterIndex + 1)} / ${toKhmerNum(totalChapters)}`;
+
+      const lockedPill = document.getElementById('reader-locked-pill');
+      const lockGate = document.getElementById('chapter-lock-gate');
+      if (lockedPill) lockedPill.classList.toggle('hidden', !isGateLocked);
+      if (lockGate) lockGate.classList.add('hidden');
 
       const contentBody = document.getElementById('reader-content-body');
       contentBody.innerHTML = `<p class="text-center py-10 text-slate-400">កំពុងទាញយកអត្ថបទរឿងពី GitHub...</p>`;
@@ -2781,11 +3272,29 @@ const coverVisual = book.coverUrl
         fullText = chapter.content || 'គ្មានអត្ថបទ។';
       }
 
-      // អ្នកអានបានប្តូរជំពូកផ្សេងរួចហើយ ឬបិទសៀវភៅ → បោះបង់លទ្ធផលចាស់នេះ
       if (myToken !== chapterRenderToken || !activeReaderBook) return;
 
       const paragraphs = fullText.split('\n').filter(p => p.trim() !== '');
-      contentBody.innerHTML = paragraphs.map(p => `<p class="indent-8">${escapeHTML(p)}</p>`).join('');
+
+      if (isGateLocked) {
+        const teaserCount = Math.min(4, paragraphs.length);
+        const teaserParas = paragraphs.slice(0, teaserCount);
+        const teaserHtml = teaserParas.map((p, idx) => {
+          const isLastTeaser = idx === teaserParas.length - 1;
+          return `<p class="indent-8 ${isLastTeaser ? 'opacity-45 select-none' : ''}">${escapeHTML(p)}</p>`;
+        }).join('');
+
+        contentBody.innerHTML = `
+          <div class="relative">
+            <div class="space-y-4">${teaserHtml}</div>
+            <div class="teaser-fade-overlay pointer-events-none absolute inset-x-0 bottom-0 h-20"></div>
+          </div>
+        `;
+        if (lockGate) lockGate.classList.remove('hidden');
+      } else {
+        contentBody.innerHTML = paragraphs.map(p => `<p class="indent-8">${escapeHTML(p)}</p>`).join('');
+        if (lockGate) lockGate.classList.add('hidden');
+      }
 
       document.getElementById('prev-chapter-btn').disabled = activeChapterIndex === 0;
       document.getElementById('next-chapter-btn').disabled = activeChapterIndex === totalChapters - 1;
@@ -2800,6 +3309,10 @@ const coverVisual = book.coverUrl
         updatedAt: Date.now()
       };
       localStorage.setItem('khmer_lib_last_read', JSON.stringify(lastRead));
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
     }
 
     window.updateReadingProgress = function() {
@@ -2844,14 +3357,14 @@ const coverVisual = book.coverUrl
       const readerHeader = document.getElementById('reader-header');
       const contentBody = document.getElementById('reader-content-body');
 
-      readerView.classList.remove('bg-white', 'text-slate-800', 'bg-[#f6efe2]', 'text-[#433422]', 'bg-slate-950', 'text-slate-200');
+      readerView.classList.remove('bg-white', 'text-slate-800', 'bg-[#f6efe2]', 'text-[#433422]', 'bg-slate-950', 'text-slate-200', 'theme-sepia', 'theme-dark');
       readerHeader.classList.remove('border-stone-200/80', 'border-[#dfd3be]', 'border-slate-800');
 
       if (readerSettings.theme === 'sepia') {
-        readerView.classList.add('bg-[#f6efe2]', 'text-[#433422]');
+        readerView.classList.add('bg-[#f6efe2]', 'text-[#433422]', 'theme-sepia');
         readerHeader.classList.add('border-[#dfd3be]');
       } else if (readerSettings.theme === 'dark') {
-        readerView.classList.add('bg-slate-950', 'text-slate-200');
+        readerView.classList.add('bg-slate-950', 'text-slate-200', 'theme-dark');
         readerHeader.classList.add('border-slate-800');
       } else {
         readerView.classList.add('bg-white', 'text-slate-800');
@@ -2887,6 +3400,11 @@ const coverVisual = book.coverUrl
       }
 
       if (e.key === 'Escape') {
+        const readerAuthModal = document.getElementById('reader-auth-modal');
+        if (readerAuthModal && !readerAuthModal.classList.contains('hidden')) {
+          closeReaderAuthModal();
+          return;
+        }
         const copyrightModal = document.getElementById('copyright-modal');
         if (copyrightModal && !copyrightModal.classList.contains('hidden')) {
           closeCopyrightModal();
