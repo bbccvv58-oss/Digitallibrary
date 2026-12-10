@@ -139,6 +139,9 @@
 
             <!-- Mobile Right Controls -->
             <div class="flex items-center gap-2 md:hidden">
+              <button id="mobile-admin-stats-btn" onclick="openAnalyticsModal()" title="ស្ថិតិអ្នកមើល" class="hidden p-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+              </button>
               <button id="mobile-admin-panel-btn" onclick="openBookEditorModal()" class="hidden inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-sm transition">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                 <span>បន្ថែមសៀវភៅ</span>
@@ -178,6 +181,10 @@
 
             <!-- Desktop Admin Controls (Shown ONLY when logged in as Admin) -->
             <div id="desktop-admin-controls" class="hidden md:flex items-center gap-2 shrink-0">
+              <button onclick="openAnalyticsModal()" title="ស្ថិតិអ្នកចូលមើល (Track Viewer)" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-semibold transition">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                <span>ស្ថិតិ</span>
+              </button>
               <button onclick="openBookEditorModal()" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
                 <i data-lucide="plus-circle" class="w-4 h-4"></i>
                 <span>បន្ថែមសៀវភៅ</span>
@@ -264,7 +271,7 @@
       </section>
 
       <!-- Section Heading & Count -->
-      <div class="flex items-center justify-between mb-5">
+      <div class="flex items-center justify-between mb-5 px-4 sm:px-0">
         <div>
           <h2 id="library-heading" class="text-xl sm:text-2xl font-bold text-slate-900">សៀវភៅទាំងអស់</h2>
           <p id="library-subheading" class="text-sm text-slate-500 mt-0.5">ចុចលើសៀវភៅដើម្បីមើលមាតិកា អានសាច់រឿង និងបញ្ចេញមតិយោបល់</p>
@@ -275,7 +282,7 @@
       </div>
 
       <!-- Loading Skeleton State -->
-      <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-0">
         <div class="bg-white rounded-2xl border border-stone-200 h-80 animate-pulse p-5 flex flex-col justify-between">
           <div class="h-40 bg-stone-200 rounded-xl"></div>
           <div class="space-y-2.5">
@@ -303,12 +310,12 @@
       </div>
 
       <!-- Book Grid -->
-      <div id="books-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="books-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-0">
         <!-- Book cards injected dynamically -->
       </div>
 
       <!-- Empty State -->
-      <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-stone-200">
+      <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-stone-200 mx-4 sm:mx-0">
         <div class="w-16 h-16 rounded-2xl bg-stone-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
           <i data-lucide="book-x" class="w-8 h-8"></i>
         </div>
@@ -776,7 +783,7 @@
 
         <!-- Comments Shortcut with Badge -->
         <button 
-          onclick="openCommentsFromReader()" 
+          onclick="scrollToReaderComments()" 
           title="មើល និងបញ្ចេញមតិយោបល់"
           class="relative p-2 rounded-xl hover:bg-black/5 active:scale-95 transition"
         >
@@ -964,6 +971,55 @@
             <span>ជំពូកបន្ទាប់</span>
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
+        </div>
+
+        <!-- In-Reader Live Comments Section -->
+        <div id="reader-inline-comments-section" class="mt-12 pt-8 border-t border-current/15 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+              <i data-lucide="message-square" class="w-5 h-5 text-emerald-600"></i>
+              <span>មតិយោបល់អ្នកអាន (<span id="reader-inline-comments-count">0</span>)</span>
+            </h3>
+            <span class="text-xs text-emerald-700 bg-emerald-500/10 px-2.5 py-1 rounded-full font-medium">ផ្ទាល់ (Real-time)</span>
+          </div>
+
+          <!-- Quick Comment Form inside Reader -->
+          <form onsubmit="handleReaderInlineComment(event)" class="p-4 sm:p-5 rounded-2xl border border-current/15 bg-black/[0.03] space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                id="reader-comment-name"
+                required
+                maxlength="50"
+                placeholder="ឈ្មោះរបស់អ្នក..."
+                class="flex-1 px-3.5 py-2 rounded-xl border border-current/15 bg-white/95 text-slate-800 text-sm outline-none focus:border-emerald-600"
+              />
+              <select id="reader-comment-rating" class="px-3 py-2 rounded-xl border border-current/15 bg-white/95 text-slate-800 text-sm font-medium outline-none">
+                <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                <option value="3">⭐⭐⭐ (3/5)</option>
+                <option value="2">⭐⭐ (2/5)</option>
+                <option value="1">⭐ (1/5)</option>
+              </select>
+            </div>
+            <textarea
+              id="reader-comment-text"
+              rows="2"
+              required
+              maxlength="500"
+              placeholder="សរសេរមតិយោបល់របស់អ្នកនៅទីនេះ..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-current/15 bg-white/95 text-slate-800 text-sm outline-none focus:border-emerald-600"
+            ></textarea>
+            <div class="flex justify-end">
+              <button type="submit" id="reader-inline-submit-btn" class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>បញ្ជូនមតិ</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Comments List inside Reader -->
+          <div id="reader-inline-comments-list" class="space-y-3"></div>
         </div>
       </article>
     </div>
@@ -1211,6 +1267,53 @@
 
 
   <!-- ==========================================
+        ANALYTICS / TRACK VIEWER MODAL (សម្រាប់ Admin)
+  =========================================== -->
+  <div id="analytics-modal" onclick="if (event.target === this) closeAnalyticsModal()" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-emerald-950 text-white shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold">ស្ថិតិអ្នកចូលមើល (Track Viewer)</h3>
+            <p class="text-xs text-emerald-300/80">តាមដានចំនួនអ្នកចូលវេបសាយ និងអ្នកអានសៀវភៅ</p>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="p-2 rounded-xl text-emerald-200 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <p class="text-xs font-semibold text-emerald-800">អ្នកចូលវេបសាយសរុប</p>
+            <p id="stat-site-visitors" class="text-2xl font-extrabold text-emerald-950 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+            <p class="text-xs font-semibold text-amber-800">ចំនួនអានសៀវភៅសរុប</p>
+            <p id="stat-total-book-views" class="text-2xl font-extrabold text-amber-950 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+            <p class="text-xs font-semibold text-sky-800">Like សរុប</p>
+            <p id="stat-total-likes" class="text-2xl font-extrabold text-sky-950 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Top Viewed Books Table -->
+        <div>
+          <h4 class="text-sm font-bold text-slate-800 mb-3">ចំណាត់ថ្នាក់សៀវភៅដែលមានអ្នកមើលច្រើនជាងគេ</h4>
+          <div id="analytics-books-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================
         CUSTOM CONFIRMATION MODAL (ជំនួស confirm())
   =========================================== -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
@@ -1238,7 +1341,7 @@
 
 
   <!-- ==========================================
-        FIREBASE & APPLICATION LOGIC (GitHub Raw URL + Multiple PDFs + Audio + Lock Chapter + Single Card Auth + Profile Dropdown)
+        FIREBASE & APPLICATION LOGIC (GitHub Raw URL + Multiple PDFs + Audio + Lock Chapter + Single Card Auth + Profile Dropdown + Track Viewer + In-Reader Comments)
   =========================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -1410,6 +1513,13 @@
         badge.classList.add('hidden');
       }
     }
+
+    window.scrollToReaderComments = function() {
+      const sec = document.getElementById('reader-inline-comments-section');
+      if (sec) {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
 
     window.openSavedBooksFromReader = function() {
       closeReaderProfileDropdown();
@@ -1652,7 +1762,7 @@
     };
 
     // ==========================================
-    // VIEW COUNTER, LIKE & SHARE FUNCTIONS
+    // TRACK VIEWER, ANALYTICS, LIKE & SHARE FUNCTIONS
     // ==========================================
     function getDeviceId() {
       const storageKey = 'khmer_lib_device_id';
@@ -1679,6 +1789,35 @@
       }
 
       return deviceId;
+    }
+
+    async function trackSiteVisitor() {
+      if (useLocalFallback || !db) return;
+      const deviceId = getDeviceId();
+      const today = new Date().toISOString().slice(0, 10);
+      const visitKey = `khmer_lib_visited_${today}`;
+
+      if (localStorage.getItem(visitKey)) return;
+
+      try {
+        const visitRef = doc(db, 'artifacts', appId, 'public', 'data', 'site_visits', `${today}_${deviceId}`);
+        const snap = await getDoc(visitRef);
+        localStorage.setItem(visitKey, '1');
+
+        if (!snap.exists()) {
+          await setDoc(visitRef, {
+            deviceId,
+            date: today,
+            userAgent: navigator.userAgent.slice(0, 120),
+            visitedAt: Date.now()
+          });
+
+          const statsRef = doc(db, 'artifacts', appId, 'public', 'data', 'analytics', 'summary');
+          await setDoc(statsRef, { totalVisitors: increment(1) }, { merge: true });
+        }
+      } catch (err) {
+        console.warn("Track site visitor error:", err);
+      }
     }
 
     async function incrementBookViews(bookId) {
@@ -1725,6 +1864,57 @@
         console.warn("មិនអាចកត់ត្រា Viewer ពិតបានទេ:", err);
       }
     }
+
+    window.openAnalyticsModal = async function() {
+      if (!isAdmin) return;
+      const modal = document.getElementById('analytics-modal');
+      modal.classList.remove('hidden');
+
+      const totalBookViews = allBooks.reduce((sum, b) => sum + (Number(b.views) || 0), 0);
+      const totalLikes = allBooks.reduce((sum, b) => sum + (Number(b.likes) || 0), 0);
+
+      document.getElementById('stat-total-book-views').textContent = toKhmerNum(totalBookViews);
+      document.getElementById('stat-total-likes').textContent = toKhmerNum(totalLikes);
+
+      if (!useLocalFallback && db) {
+        try {
+          const statsSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'analytics', 'summary'));
+          const visitors = statsSnap.exists() ? (statsSnap.data().totalVisitors || 0) : 0;
+          document.getElementById('stat-site-visitors').textContent = toKhmerNum(visitors);
+        } catch (e) {
+          document.getElementById('stat-site-visitors').textContent = '—';
+        }
+      }
+
+      const sorted = [...allBooks].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+      document.getElementById('analytics-books-list').innerHTML = sorted.map((b, idx) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-stone-200 bg-stone-50/70">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0">
+              ${toKhmerNum(idx + 1)}
+            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-slate-900 truncate">${escapeHTML(b.title)}</p>
+              <p class="text-xs text-slate-500">${escapeHTML(b.author || '')}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold shrink-0">
+            <span class="inline-flex items-center gap-1 text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-stone-200">
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-700"></i> ${toKhmerNum(b.views || 0)}
+            </span>
+            <span class="inline-flex items-center gap-1 text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">
+              <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i> ${toKhmerNum(b.likes || 0)}
+            </span>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    };
+
+    window.closeAnalyticsModal = function() {
+      document.getElementById('analytics-modal').classList.add('hidden');
+    };
 
     window.toggleBookLike = async function(event, bookId) {
       if (event) event.stopPropagation();
@@ -2141,6 +2331,7 @@
           }
         });
 
+        trackSiteVisitor();
         subscribeToBooks();
         subscribeToComments();
 
@@ -2229,6 +2420,7 @@
 
         renderLibrary();
         updateReaderCommentBadge();
+        renderReaderInlineComments();
         if (activeDetailBookId) {
           renderDetailComments(activeDetailBookId);
         }
@@ -2241,6 +2433,7 @@
     function updateAdminUI() {
       const headerBadge = document.getElementById('admin-badge-header');
       const desktopControls = document.getElementById('desktop-admin-controls');
+      const mobileStatsBtn = document.getElementById('mobile-admin-stats-btn');
       const mobilePanelBtn = document.getElementById('mobile-admin-panel-btn');
       const mobileLogoutBtn = document.getElementById('mobile-admin-logout-btn');
 
@@ -2250,6 +2443,7 @@
           desktopControls.classList.remove('hidden');
           desktopControls.classList.add('md:flex');
         }
+        if (mobileStatsBtn) mobileStatsBtn.classList.remove('hidden');
         if (mobilePanelBtn) mobilePanelBtn.classList.remove('hidden');
         if (mobileLogoutBtn) mobileLogoutBtn.classList.remove('hidden');
       } else {
@@ -2258,6 +2452,7 @@
           desktopControls.classList.add('hidden');
           desktopControls.classList.remove('md:flex');
         }
+        if (mobileStatsBtn) mobileStatsBtn.classList.add('hidden');
         if (mobilePanelBtn) mobilePanelBtn.classList.add('hidden');
         if (mobileLogoutBtn) mobileLogoutBtn.classList.add('hidden');
       }
@@ -2976,6 +3171,10 @@
           ? new Date(c.createdAt).toLocaleDateString('km-KH', { year: 'numeric', month: 'short', day: 'numeric' })
           : 'ថ្មីៗនេះ';
 
+        const chapterTag = c.chapterTitle
+          ? `<span class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium">${escapeHTML(c.chapterTitle)}</span>`
+          : '';
+
         const deleteBtn = isAdmin
           ? `<button onclick="deleteComment('${c.id}')" title="លុបមតិយោបល់" class="text-xs text-rose-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 transition">លុប</button>`
           : '';
@@ -2983,12 +3182,15 @@
         return `
           <div class="p-4 rounded-2xl bg-white border border-stone-200/80 shadow-xs space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
                 <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">
                   ${escapeHTML((c.userName || 'អ').charAt(0).toUpperCase())}
                 </div>
                 <div>
-                  <h5 class="text-sm font-bold text-slate-800 leading-none">${escapeHTML(c.userName)}</h5>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h5 class="text-sm font-bold text-slate-800 leading-none">${escapeHTML(c.userName)}</h5>
+                    ${chapterTag}
+                  </div>
                   <span class="text-[11px] text-slate-400">${dateStr}</span>
                 </div>
               </div>
@@ -3008,6 +3210,89 @@
         lucide.createIcons();
       }
     }
+
+    // ==========================================
+    // IN-READER INLINE COMMENTS FUNCTIONS
+    // ==========================================
+    function renderReaderInlineComments() {
+      if (!activeReaderBook) return;
+      const listEl = document.getElementById('reader-inline-comments-list');
+      const countEl = document.getElementById('reader-inline-comments-count');
+      if (!listEl || !countEl) return;
+
+      const nameInput = document.getElementById('reader-comment-name');
+      if (nameInput && !nameInput.value && currentUser && !currentUser.isAnonymous) {
+        nameInput.value = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : '');
+      }
+
+      const bookComments = allComments.filter(c => c.bookId === activeReaderBook.id);
+      countEl.textContent = toKhmerNum(bookComments.length);
+
+      if (bookComments.length === 0) {
+        listEl.innerHTML = `<p class="text-xs sm:text-sm opacity-60 text-center py-4">មិនទាន់មានមតិយោបល់នៅឡើយទេ។ សូមក្លាយជាអ្នកបញ្ចេញមតិដំបូង!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = bookComments.map(c => {
+        const stars = '★'.repeat(c.rating || 5) + '☆'.repeat(5 - (c.rating || 5));
+        const chapterTag = c.chapterTitle
+          ? `<span class="text-[11px] px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-700 font-medium">${escapeHTML(c.chapterTitle)}</span>`
+          : '';
+        const deleteBtn = isAdmin
+          ? `<button type="button" onclick="deleteComment('${c.id}')" class="text-xs text-rose-500 hover:underline ml-2">លុប</button>`
+          : '';
+        return `
+          <div class="p-3.5 rounded-2xl border border-current/15 bg-black/[0.02] space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm">${escapeHTML(c.userName)}</span>
+                ${chapterTag}
+              </div>
+              <div class="flex items-center">
+                <span class="text-amber-500 text-xs tracking-wider">${stars}</span>
+                ${deleteBtn}
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm opacity-90 leading-relaxed">${escapeHTML(c.text)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.handleReaderInlineComment = async function(e) {
+      e.preventDefault();
+      if (!activeReaderBook) return;
+      if (cloudWriteBlocked()) return;
+
+      const userName = document.getElementById('reader-comment-name').value.trim();
+      const text = document.getElementById('reader-comment-text').value.trim();
+      const rating = Number(document.getElementById('reader-comment-rating').value) || 5;
+      if (!userName || !text) return;
+
+      const btn = document.getElementById('reader-inline-submit-btn');
+      btn.disabled = true;
+
+      const currentCh = activeReaderBook.chapters[activeChapterIndex];
+
+      try {
+        await addDoc(getCommentsCollection(), {
+          bookId: activeReaderBook.id,
+          chapterIndex: activeChapterIndex,
+          chapterTitle: currentCh ? currentCh.title : '',
+          userName,
+          rating,
+          text,
+          createdAt: Date.now()
+        });
+        document.getElementById('reader-comment-text').value = '';
+        showToast('បានបញ្ជូនមតិយោបល់ជោគជ័យ!');
+      } catch (err) {
+        console.error(err);
+        showToast('បញ្ជូនមតិយោបល់មិនបានទេ (' + (err.code || 'error') + ')');
+      } finally {
+        btn.disabled = false;
+      }
+    };
 
     window.deleteComment = async function(commentId) {
       if (!isAdmin) return;
@@ -3341,6 +3626,7 @@
       document.getElementById('reader-book-author').textContent = book.author;
       updateReaderProfileUI();
       updateReaderCommentBadge();
+      renderReaderInlineComments();
 
       const readerPdfList = document.getElementById('reader-pdf-list');
       if (readerPdfList) {
@@ -3486,6 +3772,8 @@
       };
       localStorage.setItem('khmer_lib_last_read', JSON.stringify(lastRead));
 
+      renderReaderInlineComments();
+
       if (window.lucide) {
         lucide.createIcons();
       }
@@ -3573,6 +3861,11 @@
 
       if (e.key === 'Escape') {
         closeReaderProfileDropdown();
+        const analyticsModal = document.getElementById('analytics-modal');
+        if (analyticsModal && !analyticsModal.classList.contains('hidden')) {
+          closeAnalyticsModal();
+          return;
+        }
         const readerAuthModal = document.getElementById('reader-auth-modal');
         if (readerAuthModal && !readerAuthModal.classList.contains('hidden')) {
           closeReaderAuthModal();
@@ -3586,6 +3879,7 @@
       }
 
       if (document.getElementById('reader-view').classList.contains('hidden')) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
       if (e.key === 'ArrowRight') navigateChapter(1);
       if (e.key === 'ArrowLeft') navigateChapter(-1);
       if (e.key === 'Escape') closeReader();
