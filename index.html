@@ -224,7 +224,7 @@
       </div>
       
       <!-- Hero Welcome Banner -->
-      <section class="mb-8 rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+      <section class="mb-6 sm:mb-8 rounded-none sm:rounded-2xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-5 sm:p-8 shadow-lg relative overflow-hidden">
         <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
         <div class="absolute right-10 bottom-0 text-8xl opacity-10 select-none pointer-events-none">📚</div>
         <div class="relative z-10 max-w-2xl">
@@ -243,7 +243,7 @@
 
       <!-- Continue Reading Banner (Saved per user in localStorage) -->
       <section id="continue-reading-section" class="hidden mb-8">
-        <div class="bg-white border border-amber-200/80 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white border-y sm:border border-amber-200/80 rounded-none sm:rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-4">
             <div id="continue-cover-mini" class="w-12 h-16 rounded-xl shadow shrink-0 flex items-center justify-center text-white text-xl bg-gradient-to-br from-emerald-700 to-teal-800 overflow-hidden">
               📖
@@ -282,7 +282,7 @@
       </div>
 
       <!-- Loading Skeleton State -->
-      <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-0">
+      <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 px-0 sm:px-0">
         <div class="bg-white rounded-2xl border border-stone-200 h-80 animate-pulse p-5 flex flex-col justify-between">
           <div class="h-40 bg-stone-200 rounded-xl"></div>
           <div class="space-y-2.5">
@@ -310,12 +310,12 @@
       </div>
 
       <!-- Book Grid -->
-      <div id="books-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 sm:px-0">
+      <div id="books-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 px-0 sm:px-0">
         <!-- Book cards injected dynamically -->
       </div>
 
       <!-- Empty State -->
-      <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-stone-200 mx-4 sm:mx-0">
+      <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-none sm:rounded-2xl border-y sm:border border-stone-200 mx-0 sm:mx-0">
         <div class="w-16 h-16 rounded-2xl bg-stone-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
           <i data-lucide="book-x" class="w-8 h-8"></i>
         </div>
@@ -686,19 +686,19 @@
             <span class="text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-medium">ផ្ទាល់ (Real-time)</span>
           </div>
 
-          <!-- Add Comment Form (Available to all public readers) -->
+          <!-- Account-Linked Comment Form (Always visible, prompts login on submit/focus if guest) -->
           <form id="comment-form" onsubmit="handlePostComment(event)" class="bg-stone-50 border border-stone-200/90 rounded-2xl p-4 sm:p-5 mb-6 space-y-3.5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex-1">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">ឈ្មោះរបស់អ្នក <span class="text-rose-500">*</span></label>
-                <input 
-                  type="text" 
-                  id="comment-user-name" 
-                  required 
-                  maxlength="50"
-                  placeholder="បញ្ចូលឈ្មោះ ឬរហស្សនាមរបស់អ្នក..." 
-                  class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-sm outline-none transition"
-                />
+              <!-- Locked Account Profile Header -->
+              <div class="flex items-center gap-3">
+                <div id="detail-comment-avatar" class="w-10 h-10 rounded-full bg-emerald-700 text-white font-bold text-sm flex items-center justify-center overflow-hidden shrink-0 shadow-xs">U</div>
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span id="detail-comment-display-name" class="text-sm font-bold text-slate-900">ឈ្មោះគណនី</span>
+                    <span id="detail-comment-role-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">អ្នកអាន</span>
+                  </div>
+                  <p id="detail-comment-display-email" class="text-xs text-slate-500">បានភ្ជាប់គណនី</p>
+                </div>
               </div>
 
               <!-- Interactive Star Rating Selector -->
@@ -983,17 +983,19 @@
             <span class="text-xs text-emerald-700 bg-emerald-500/10 px-2.5 py-1 rounded-full font-medium">ផ្ទាល់ (Real-time)</span>
           </div>
 
-          <!-- Quick Comment Form inside Reader -->
-          <form onsubmit="handleReaderInlineComment(event)" class="p-4 sm:p-5 rounded-2xl border border-current/15 bg-black/[0.03] space-y-3">
-            <div class="flex flex-col sm:flex-row gap-3">
-              <input
-                type="text"
-                id="reader-comment-name"
-                required
-                maxlength="50"
-                placeholder="ឈ្មោះរបស់អ្នក..."
-                class="flex-1 px-3.5 py-2 rounded-xl border border-current/15 bg-white/95 text-slate-800 text-sm outline-none focus:border-emerald-600"
-              />
+          <!-- Quick Comment Form inside Reader (Always visible, prompts login on submit if guest) -->
+          <form id="reader-inline-comment-form" onsubmit="handleReaderInlineComment(event)" class="p-4 sm:p-5 rounded-2xl border border-current/15 bg-black/[0.03] space-y-3">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div class="flex items-center gap-2.5">
+                <div id="reader-comment-avatar" class="w-9 h-9 rounded-full bg-emerald-700 text-white font-bold text-xs flex items-center justify-center overflow-hidden shrink-0">U</div>
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <p id="reader-comment-display-name" class="text-sm font-bold leading-tight">ឈ្មោះគណនី</p>
+                    <span id="reader-comment-role-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600/20 text-emerald-700">អ្នកអាន</span>
+                  </div>
+                  <p id="reader-comment-display-email" class="text-[11px] opacity-65">បានភ្ជាប់គណនី</p>
+                </div>
+              </div>
               <select id="reader-comment-rating" class="px-3 py-2 rounded-xl border border-current/15 bg-white/95 text-slate-800 text-sm font-medium outline-none">
                 <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
                 <option value="4">⭐⭐⭐⭐ (4/5)</option>
@@ -1346,13 +1348,13 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, increment, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = "digitallibrary-4a135";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBpz9hf_DMQ--JzP6ry1spNXyZ8zjiPhWE",
-      authDomain: "digitallibrary-4a135.firebaseapp.com",
+      authDomain: "digitallibrarykh.com",
       projectId: "digitallibrary-4a135",
       storageBucket: "digitallibrary-4a135.firebasestorage.app",
       messagingSenderId: "106175598079",
@@ -2326,8 +2328,12 @@
             isAdmin = admin;
             updateAdminUI();
           }
+          syncCommentFormsAuthState();
           if (activeDetailBookId) {
             openBookDetailModal(activeDetailBookId);
+          }
+          if (activeReaderBook) {
+            renderReaderInlineComments();
           }
         });
 
@@ -2861,8 +2867,8 @@
           : '';
 
         return `
-          <div onclick="openBookDetailModal('${book.id}')" class="group cursor-pointer bg-white rounded-2xl border border-stone-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col">
-            <div class="aspect-video w-full relative overflow-hidden rounded-t-2xl bg-stone-100">
+          <div onclick="openBookDetailModal('${book.id}')" class="group cursor-pointer bg-white rounded-none sm:rounded-2xl border-y sm:border border-stone-200/90 hover:border-emerald-300 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col">
+            <div class="aspect-video w-full relative overflow-hidden rounded-none sm:rounded-t-2xl bg-stone-100">
               ${coverVisual}
               ${book.coverUrl ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white text-xs font-medium">${escapeHTML(book.category)}</span>` : ''}
               
@@ -3115,22 +3121,403 @@
       });
     };
 
+    // ==========================================
+    // ACCOUNT-LINKED WUXIAWORLD-STYLE COMMENTS SYSTEM
+    // ==========================================
+    let editingCommentId = null;
+    let replyingToCommentId = null;
+
+    function formatRelativeTime(timestamp) {
+      if (!timestamp) return 'ថ្មីៗនេះ';
+      const diffSec = Math.max(1, Math.floor((Date.now() - Number(timestamp)) / 1000));
+      if (diffSec < 60) return 'មុននេះបន្តិច';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${toKhmerNum(diffMin)} នាទីមុន`;
+      const diffHour = Math.floor(diffMin / 60);
+      if (diffHour < 24) return `${toKhmerNum(diffHour)} ម៉ោងមុន`;
+      const diffDay = Math.floor(diffHour / 24);
+      if (diffDay < 30) return `${toKhmerNum(diffDay)} ថ្ងៃមុន`;
+      return new Date(timestamp).toLocaleDateString('km-KH', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function getCurrentAccountInfo() {
+      const isLoggedIn = !!(currentUser && !currentUser.isAnonymous);
+      if (!isLoggedIn) return null;
+      const displayName = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : 'អ្នកអាន');
+      return {
+        uid: currentUser.uid,
+        userName: displayName,
+        userEmail: currentUser.email || '',
+        userPhoto: currentUser.photoURL || '',
+        isAdminAccount: isAdmin || ADMIN_UIDS.includes(currentUser.uid)
+      };
+    }
+
+    function syncCommentFormsAuthState() {
+      const account = getCurrentAccountInfo();
+
+      // Book Detail Modal Comment Form Header
+      const dAvatar = document.getElementById('detail-comment-avatar');
+      const dName = document.getElementById('detail-comment-display-name');
+      const dEmail = document.getElementById('detail-comment-display-email');
+      const dRole = document.getElementById('detail-comment-role-badge');
+      if (account) {
+        if (dName) dName.textContent = account.userName;
+        if (dEmail) dEmail.textContent = account.userEmail || 'បានភ្ជាប់គណនី';
+        if (dRole) {
+          dRole.textContent = account.isAdminAccount ? 'Admin' : 'អ្នកអាន';
+          dRole.className = account.isAdminAccount
+            ? 'text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600 text-white'
+            : 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+        }
+        if (dAvatar) {
+          dAvatar.innerHTML = account.userPhoto
+            ? `<img src="${escapeHTML(account.userPhoto)}" alt="" class="w-full h-full object-cover" />`
+            : escapeHTML(account.userName.charAt(0).toUpperCase());
+        }
+      } else {
+        if (dName) dName.textContent = 'ភ្ញៀវ (Guest)';
+        if (dEmail) dEmail.innerHTML = '<button type="button" onclick="openReaderAuthModal(\'login\')" class="text-emerald-700 hover:underline font-medium">ចូលគណនី (Google / Email)</button>';
+        if (dRole) {
+          dRole.textContent = 'មិនទាន់ចូលគណនី';
+          dRole.className = 'text-[11px] font-medium px-2 py-0.5 rounded bg-stone-200 text-slate-600';
+        }
+        if (dAvatar) dAvatar.innerHTML = '<i data-lucide="user" class="w-4 h-4"></i>';
+      }
+
+      // In-Reader Inline Comment Form Header
+      const rAvatar = document.getElementById('reader-comment-avatar');
+      const rName = document.getElementById('reader-comment-display-name');
+      const rEmail = document.getElementById('reader-comment-display-email');
+      const rRole = document.getElementById('reader-comment-role-badge');
+      if (account) {
+        if (rName) rName.textContent = account.userName;
+        if (rEmail) rEmail.textContent = account.userEmail || 'បានភ្ជាប់គណនី';
+        if (rRole) {
+          rRole.textContent = account.isAdminAccount ? 'Admin' : 'អ្នកអាន';
+          rRole.className = account.isAdminAccount
+            ? 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white'
+            : 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600/20 text-emerald-700';
+        }
+        if (rAvatar) {
+          rAvatar.innerHTML = account.userPhoto
+            ? `<img src="${escapeHTML(account.userPhoto)}" alt="" class="w-full h-full object-cover" />`
+            : escapeHTML(account.userName.charAt(0).toUpperCase());
+        }
+      } else {
+        if (rName) rName.textContent = 'ភ្ញៀវ (Guest)';
+        if (rEmail) rEmail.innerHTML = '<button type="button" onclick="openReaderAuthModal(\'login\')" class="text-emerald-600 hover:underline font-medium">ចូលគណនី (Google / Email)</button>';
+        if (rRole) {
+          rRole.textContent = 'មិនទាន់ចូលគណនី';
+          rRole.className = 'text-[10px] font-medium px-1.5 py-0.5 rounded bg-current/10 opacity-75';
+        }
+        if (rAvatar) rAvatar.innerHTML = '<i data-lucide="user" class="w-4 h-4"></i>';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function buildCommentCardHTML(c, isReaderTheme = false) {
+      const account = getCurrentAccountInfo();
+      const myUid = account ? account.uid : null;
+      const isOwner = !!(myUid && c.uid && c.uid === myUid);
+      const canEdit = isOwner;
+      const canDelete = isAdmin || isOwner;
+
+      const isAuthorAdmin = !!(c.isAdmin || (c.uid && ADMIN_UIDS.includes(c.uid)));
+      const roleBadge = isAuthorAdmin
+        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-600 text-white tracking-wide">Admin</span>`
+        : `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${isReaderTheme ? 'bg-current/10 opacity-75' : 'bg-stone-100 text-slate-600'}">អ្នកអាន</span>`;
+
+      const chapterTag = c.chapterTitle
+        ? `<span class="text-[11px] px-2 py-0.5 rounded ${isReaderTheme ? 'bg-emerald-600/15 text-emerald-600' : 'bg-emerald-50 text-emerald-700'} font-medium">${escapeHTML(c.chapterTitle)}</span>`
+        : '';
+
+      const recommendedBadge = (Number(c.rating) || 5) >= 4
+        ? `<div class="inline-flex items-center gap-1 text-xs font-bold ${isReaderTheme ? 'text-emerald-500' : 'text-emerald-600'}">
+             <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
+             <span>ណែនាំឱ្យអាន (Recommended)</span>
+           </div>`
+        : '';
+
+      const starsHtml = Array.from({ length: 5 }, (_, i) => {
+        const filled = i < (c.rating || 5);
+        return `<i data-lucide="star" class="w-3.5 h-3.5 ${filled ? 'fill-amber-400 text-amber-400' : 'opacity-25'}"></i>`;
+      }).join('');
+
+      const avatarHtml = c.userPhoto
+        ? `<img src="${escapeHTML(c.userPhoto)}" alt="" class="w-9 h-9 rounded-full object-cover shrink-0 border border-current/15" />`
+        : `<div class="w-9 h-9 rounded-full bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shrink-0">${escapeHTML((c.userName || 'U').charAt(0).toUpperCase())}</div>`;
+
+      const likedBy = Array.isArray(c.likedBy) ? c.likedBy : [];
+      const dislikedBy = Array.isArray(c.dislikedBy) ? c.dislikedBy : [];
+      const hasLiked = !!(myUid && likedBy.includes(myUid));
+      const hasDisliked = !!(myUid && dislikedBy.includes(myUid));
+
+      const replies = Array.isArray(c.replies) ? c.replies : [];
+      const isEditingThis = editingCommentId === c.id;
+      const isReplyingThis = replyingToCommentId === c.id;
+
+      const cardClasses = isReaderTheme
+        ? 'p-4 rounded-2xl border border-current/15 bg-black/[0.02] space-y-2.5'
+        : 'p-4 rounded-2xl bg-white border border-stone-200/90 shadow-xs space-y-2.5';
+
+      const actionPillBase = isReaderTheme
+        ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-current/15 text-xs font-semibold transition'
+        : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-stone-200 text-xs font-semibold transition';
+
+      const bodyHtml = isEditingThis
+        ? `<div class="space-y-2 pt-1">
+             <textarea id="edit-comment-textarea-${c.id}" rows="2" maxlength="500" class="w-full px-3 py-2 rounded-xl border border-emerald-600 bg-white text-slate-800 text-sm outline-none">${escapeHTML(c.text)}</textarea>
+             <div class="flex items-center justify-end gap-2">
+               <button type="button" onclick="cancelEditComment()" class="px-3 py-1 rounded-lg text-xs font-medium opacity-75 hover:opacity-100">បោះបង់</button>
+               <button type="button" onclick="saveEditedComment('${c.id}')" class="px-3.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">រក្សាទុក</button>
+             </div>
+           </div>`
+        : `<p class="text-sm ${isReaderTheme ? 'opacity-90' : 'text-slate-700'} leading-relaxed whitespace-pre-line">${escapeHTML(c.text)}</p>`;
+
+      const replyBoxHtml = isReplyingThis
+        ? `<div class="mt-2.5 pl-4 border-l-2 border-emerald-600/40 space-y-2">
+             <textarea id="reply-textarea-${c.id}" rows="2" maxlength="400" placeholder="សរសេរការឆ្លើយតបទៅកាន់ ${escapeHTML(c.userName)}..." class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-slate-800 text-xs sm:text-sm outline-none focus:border-emerald-600"></textarea>
+             <div class="flex items-center justify-end gap-2">
+               <button type="button" onclick="cancelReplyComment()" class="px-3 py-1 rounded-lg text-xs font-medium opacity-75 hover:opacity-100">បោះបង់</button>
+               <button type="button" onclick="submitReplyComment('${c.id}')" class="px-3.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">ផ្ញើការឆ្លើយតប</button>
+             </div>
+           </div>`
+        : '';
+
+      const repliesListHtml = replies.length > 0
+        ? `<div class="mt-2.5 pl-3.5 sm:pl-4 border-l-2 border-emerald-600/30 space-y-2">
+             ${replies.map(r => {
+               const rIsAdmin = !!(r.isAdmin || (r.uid && ADMIN_UIDS.includes(r.uid)));
+               const rAvatar = r.userPhoto
+                 ? `<img src="${escapeHTML(r.userPhoto)}" alt="" class="w-6 h-6 rounded-full object-cover shrink-0" />`
+                 : `<div class="w-6 h-6 rounded-full bg-emerald-700 text-white text-[10px] font-bold flex items-center justify-center shrink-0">${escapeHTML((r.userName || 'U').charAt(0).toUpperCase())}</div>`;
+               return `
+                 <div class="p-2.5 rounded-xl ${isReaderTheme ? 'bg-black/[0.03]' : 'bg-stone-50'} space-y-1">
+                   <div class="flex items-center gap-2 flex-wrap">
+                     ${rAvatar}
+                     <span class="text-xs font-bold">${escapeHTML(r.userName)}</span>
+                     ${rIsAdmin ? '<span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-rose-600 text-white">Admin</span>' : ''}
+                     <span class="text-[11px] opacity-60">${formatRelativeTime(r.createdAt)}</span>
+                   </div>
+                   <p class="text-xs ${isReaderTheme ? 'opacity-90' : 'text-slate-600'} leading-relaxed pl-8">${escapeHTML(r.text)}</p>
+                 </div>
+               `;
+             }).join('')}
+           </div>`
+        : '';
+
+      return `
+        <div class="${cardClasses}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${avatarHtml}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-bold truncate">${escapeHTML(c.userName)}</span>
+                  ${roleBadge}
+                  ${chapterTag}
+                </div>
+                <div class="text-[11px] opacity-60 flex items-center gap-1.5 mt-0.5">
+                  <span>${formatRelativeTime(c.createdAt)}</span>
+                  ${c.editedAt ? '<span>· បានកែសម្រួល</span>' : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="hidden sm:flex items-center gap-0.5 mr-1">${starsHtml}</div>
+              ${canEdit ? `<button type="button" onclick="startEditComment('${c.id}')" class="text-xs text-sky-600 hover:underline px-1.5 py-0.5">កែ</button>` : ''}
+              ${canDelete ? `<button type="button" onclick="deleteComment('${c.id}')" class="text-xs text-rose-500 hover:underline px-1.5 py-0.5">លុប</button>` : ''}
+            </div>
+          </div>
+
+          ${recommendedBadge}
+          ${bodyHtml}
+
+          <!-- Like · Dislike · Reply Footer -->
+          <div class="flex items-center gap-2 pt-1 flex-wrap">
+            <button type="button" onclick="toggleCommentReaction('${c.id}', 'like')" class="${actionPillBase} ${hasLiked ? 'bg-emerald-600/15 border-emerald-500 text-emerald-600' : 'opacity-80 hover:opacity-100'}">
+              <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
+              <span>${toKhmerNum(likedBy.length)}</span>
+            </button>
+            <button type="button" onclick="toggleCommentReaction('${c.id}', 'dislike')" class="${actionPillBase} ${hasDisliked ? 'bg-rose-500/15 border-rose-500 text-rose-500' : 'opacity-80 hover:opacity-100'}">
+              <i data-lucide="thumbs-down" class="w-3.5 h-3.5"></i>
+              <span>${toKhmerNum(dislikedBy.length)}</span>
+            </button>
+            <button type="button" onclick="toggleReplyComment('${c.id}')" class="${actionPillBase} opacity-80 hover:opacity-100">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+              <span>${toKhmerNum(replies.length)}</span>
+            </button>
+          </div>
+
+          ${replyBoxHtml}
+          ${repliesListHtml}
+        </div>
+      `;
+    }
+
+    function refreshAllCommentViews() {
+      if (activeDetailBookId) {
+        renderDetailComments(activeDetailBookId);
+      }
+      if (activeReaderBook) {
+        renderReaderInlineComments();
+      }
+    }
+
+    window.startEditComment = function(commentId) {
+      editingCommentId = commentId;
+      replyingToCommentId = null;
+      refreshAllCommentViews();
+    };
+
+    window.cancelEditComment = function() {
+      editingCommentId = null;
+      refreshAllCommentViews();
+    };
+
+    window.saveEditedComment = async function(commentId) {
+      const account = getCurrentAccountInfo();
+      if (!account) {
+        openReaderAuthModal('login');
+        return;
+      }
+      const target = allComments.find(c => c.id === commentId);
+      if (!target || target.uid !== account.uid) return;
+
+      const textarea = document.getElementById(`edit-comment-textarea-${commentId}`);
+      const newText = textarea ? textarea.value.trim() : '';
+      if (!newText) return;
+
+      if (cloudWriteBlocked()) return;
+      try {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'comments', commentId), {
+          text: newText,
+          editedAt: Date.now()
+        });
+        editingCommentId = null;
+        showToast('បានកែសម្រួលមតិយោបល់ជោគជ័យ!');
+      } catch (err) {
+        console.error(err);
+        showToast('កែសម្រួលមិនបានទេ (' + (err.code || 'error') + ')');
+      }
+    };
+
+    window.toggleReplyComment = function(commentId) {
+      const account = getCurrentAccountInfo();
+      if (!account) {
+        openReaderAuthModal('login');
+        return;
+      }
+      replyingToCommentId = replyingToCommentId === commentId ? null : commentId;
+      editingCommentId = null;
+      refreshAllCommentViews();
+    };
+
+    window.cancelReplyComment = function() {
+      replyingToCommentId = null;
+      refreshAllCommentViews();
+    };
+
+    window.submitReplyComment = async function(commentId) {
+      const account = getCurrentAccountInfo();
+      if (!account) {
+        openReaderAuthModal('login');
+        return;
+      }
+      const textarea = document.getElementById(`reply-textarea-${commentId}`);
+      const text = textarea ? textarea.value.trim() : '';
+      if (!text) return;
+
+      if (cloudWriteBlocked()) return;
+      try {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'comments', commentId), {
+          replies: arrayUnion({
+            id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            uid: account.uid,
+            userName: account.userName,
+            userPhoto: account.userPhoto,
+            isAdmin: account.isAdminAccount,
+            text,
+            createdAt: Date.now()
+          })
+        });
+        replyingToCommentId = null;
+        showToast('បានផ្ញើការឆ្លើយតប!');
+      } catch (err) {
+        console.error(err);
+        showToast('ផ្ញើការឆ្លើយតបមិនបានទេ (' + (err.code || 'error') + ')');
+      }
+    };
+
+    window.toggleCommentReaction = async function(commentId, type) {
+      const account = getCurrentAccountInfo();
+      if (!account) {
+        openReaderAuthModal('login');
+        return;
+      }
+      const target = allComments.find(c => c.id === commentId);
+      if (!target) return;
+      if (cloudWriteBlocked()) return;
+
+      const likedBy = Array.isArray(target.likedBy) ? target.likedBy : [];
+      const dislikedBy = Array.isArray(target.dislikedBy) ? target.dislikedBy : [];
+      const ref = doc(db, 'artifacts', appId, 'public', 'data', 'comments', commentId);
+
+      try {
+        if (type === 'like') {
+          if (likedBy.includes(account.uid)) {
+            await updateDoc(ref, { likedBy: arrayRemove(account.uid) });
+          } else {
+            await updateDoc(ref, {
+              likedBy: arrayUnion(account.uid),
+              dislikedBy: arrayRemove(account.uid)
+            });
+          }
+        } else {
+          if (dislikedBy.includes(account.uid)) {
+            await updateDoc(ref, { dislikedBy: arrayRemove(account.uid) });
+          } else {
+            await updateDoc(ref, {
+              dislikedBy: arrayUnion(account.uid),
+              likedBy: arrayRemove(account.uid)
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Comment reaction failed:', err);
+      }
+    };
+
     window.handlePostComment = async function(e) {
       e.preventDefault();
       if (!activeDetailBookId) return;
 
-      const userName = document.getElementById('comment-user-name').value.trim();
+      const account = getCurrentAccountInfo();
+      if (!account) {
+        openReaderAuthModal('login');
+        return;
+      }
+
       const text = document.getElementById('comment-text').value.trim();
-      if (!userName || !text) return;
+      if (!text) return;
 
       const btn = document.getElementById('submit-comment-btn');
       btn.disabled = true;
 
       const newComment = {
         bookId: activeDetailBookId,
-        userName: userName,
+        uid: account.uid,
+        userName: account.userName,
+        userEmail: account.userEmail,
+        userPhoto: account.userPhoto,
+        isAdmin: account.isAdminAccount,
         rating: selectedCommentRating,
         text: text,
+        likedBy: [],
+        dislikedBy: [],
+        replies: [],
         createdAt: Date.now()
       };
 
@@ -3148,6 +3535,7 @@
     };
 
     function renderDetailComments(bookId) {
+      syncCommentFormsAuthState();
       const list = document.getElementById('comments-list');
       const bookComments = allComments.filter(c => c.bookId === bookId);
       document.getElementById('detail-comments-count').textContent = toKhmerNum(bookComments.length);
@@ -3161,50 +3549,7 @@
         return;
       }
 
-      list.innerHTML = bookComments.map(c => {
-        const starsHtml = Array.from({ length: 5 }, (_, i) => {
-          const filled = i < (c.rating || 5);
-          return `<i data-lucide="star" class="w-3.5 h-3.5 ${filled ? 'fill-amber-400 text-amber-400' : 'text-stone-300'}"></i>`;
-        }).join('');
-
-        const dateStr = c.createdAt
-          ? new Date(c.createdAt).toLocaleDateString('km-KH', { year: 'numeric', month: 'short', day: 'numeric' })
-          : 'ថ្មីៗនេះ';
-
-        const chapterTag = c.chapterTitle
-          ? `<span class="text-[11px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium">${escapeHTML(c.chapterTitle)}</span>`
-          : '';
-
-        const deleteBtn = isAdmin
-          ? `<button onclick="deleteComment('${c.id}')" title="លុបមតិយោបល់" class="text-xs text-rose-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 transition">លុប</button>`
-          : '';
-
-        return `
-          <div class="p-4 rounded-2xl bg-white border border-stone-200/80 shadow-xs space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">
-                  ${escapeHTML((c.userName || 'អ').charAt(0).toUpperCase())}
-                </div>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <h5 class="text-sm font-bold text-slate-800 leading-none">${escapeHTML(c.userName)}</h5>
-                    ${chapterTag}
-                  </div>
-                  <span class="text-[11px] text-slate-400">${dateStr}</span>
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                <div class="flex items-center gap-0.5">${starsHtml}</div>
-                ${deleteBtn}
-              </div>
-            </div>
-            <p class="text-sm text-slate-600 leading-relaxed pl-10">
-              ${escapeHTML(c.text)}
-            </p>
-          </div>
-        `;
-      }).join('');
+      list.innerHTML = bookComments.map(c => buildCommentCardHTML(c, false)).join('');
 
       if (window.lucide) {
         lucide.createIcons();
@@ -3215,15 +3560,11 @@
     // IN-READER INLINE COMMENTS FUNCTIONS
     // ==========================================
     function renderReaderInlineComments() {
+      syncCommentFormsAuthState();
       if (!activeReaderBook) return;
       const listEl = document.getElementById('reader-inline-comments-list');
       const countEl = document.getElementById('reader-inline-comments-count');
       if (!listEl || !countEl) return;
-
-      const nameInput = document.getElementById('reader-comment-name');
-      if (nameInput && !nameInput.value && currentUser && !currentUser.isAnonymous) {
-        nameInput.value = currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : '');
-      }
 
       const bookComments = allComments.filter(c => c.bookId === activeReaderBook.id);
       countEl.textContent = toKhmerNum(bookComments.length);
@@ -3233,30 +3574,11 @@
         return;
       }
 
-      listEl.innerHTML = bookComments.map(c => {
-        const stars = '★'.repeat(c.rating || 5) + '☆'.repeat(5 - (c.rating || 5));
-        const chapterTag = c.chapterTitle
-          ? `<span class="text-[11px] px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-700 font-medium">${escapeHTML(c.chapterTitle)}</span>`
-          : '';
-        const deleteBtn = isAdmin
-          ? `<button type="button" onclick="deleteComment('${c.id}')" class="text-xs text-rose-500 hover:underline ml-2">លុប</button>`
-          : '';
-        return `
-          <div class="p-3.5 rounded-2xl border border-current/15 bg-black/[0.02] space-y-1.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-sm">${escapeHTML(c.userName)}</span>
-                ${chapterTag}
-              </div>
-              <div class="flex items-center">
-                <span class="text-amber-500 text-xs tracking-wider">${stars}</span>
-                ${deleteBtn}
-              </div>
-            </div>
-            <p class="text-xs sm:text-sm opacity-90 leading-relaxed">${escapeHTML(c.text)}</p>
-          </div>
-        `;
-      }).join('');
+      listEl.innerHTML = bookComments.map(c => buildCommentCardHTML(c, true)).join('');
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
     }
 
     window.handleReaderInlineComment = async function(e) {
@@ -3264,10 +3586,15 @@
       if (!activeReaderBook) return;
       if (cloudWriteBlocked()) return;
 
-      const userName = document.getElementById('reader-comment-name').value.trim();
+      const account = getCurrentAccountInfo();
+      if (!account) {
+        openReaderAuthModal('login');
+        return;
+      }
+
       const text = document.getElementById('reader-comment-text').value.trim();
       const rating = Number(document.getElementById('reader-comment-rating').value) || 5;
-      if (!userName || !text) return;
+      if (!text) return;
 
       const btn = document.getElementById('reader-inline-submit-btn');
       btn.disabled = true;
@@ -3277,11 +3604,18 @@
       try {
         await addDoc(getCommentsCollection(), {
           bookId: activeReaderBook.id,
+          uid: account.uid,
+          userName: account.userName,
+          userEmail: account.userEmail,
+          userPhoto: account.userPhoto,
+          isAdmin: account.isAdminAccount,
           chapterIndex: activeChapterIndex,
           chapterTitle: currentCh ? currentCh.title : '',
-          userName,
           rating,
           text,
+          likedBy: [],
+          dislikedBy: [],
+          replies: [],
           createdAt: Date.now()
         });
         document.getElementById('reader-comment-text').value = '';
@@ -3295,7 +3629,10 @@
     };
 
     window.deleteComment = async function(commentId) {
-      if (!isAdmin) return;
+      const account = getCurrentAccountInfo();
+      const target = allComments.find(c => c.id === commentId);
+      const isOwner = !!(account && target && target.uid && target.uid === account.uid);
+      if (!isAdmin && !isOwner) return;
       if (cloudWriteBlocked()) return;
       try {
         await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'comments', commentId));
